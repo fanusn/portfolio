@@ -23,6 +23,16 @@
     .hero { width: 100%; height: 100vh; background: #F5F4F2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; position: sticky; top: 0; z-index: 0; }
     .hero-sub { font-family: 'Syne', sans-serif; font-weight: 400; font-size: 18px; color: #9E0D17; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease; margin-top: 0.75rem; }
     .hero-sub.visible { opacity: 0.7; }
+    .scroll-hint { position: absolute; left: 50%; bottom: 3rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity 1s ease; }
+    .scroll-hint.visible { opacity: 0.55; }
+    .scroll-hint-track { position: relative; width: 2px; height: 42px; background: rgba(158, 13, 23, 0.28); overflow: hidden; }
+    .scroll-hint-dot { position: absolute; left: 50%; top: 0; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #9E0D17; animation: scrollDotMove 1.8s ease-in-out infinite; }
+    @keyframes scrollDotMove {
+      0% { top: 0; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
     .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 68px); color: #9E0D17; line-height: 1; white-space: nowrap; border-right: 3px solid #9E0D17; }
     .section { position: relative; z-index: 1; background: #F5F4F2; padding: 2.5rem 2rem 4rem; }
     .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -89,6 +99,11 @@
 <div class="hero" id="heroDiv">
     <div class="hero-name" id="heroName"></div>
     <div class="hero-sub" id="heroSub">Portfolio</div>
+    <div class="scroll-hint" id="scrollHint">
+      <div class="scroll-hint-track">
+        <div class="scroll-hint-dot"></div>
+      </div>
+    </div>
   </div>
 
   <!-- FLOATING PHOTO -->
@@ -225,6 +240,10 @@
       setTimeout(() => {
         // photoCard will be triggered by scroll
         document.getElementById('heroSub').classList.add('visible');
+        setTimeout(() => {
+          const hint = document.getElementById('scrollHint');
+          if (hint) hint.classList.add('visible');
+        }, 500);
       }, 200);
     }
   }
@@ -267,6 +286,7 @@
   }, { passive: true });
 
   const heroDiv = document.getElementById('heroDiv');
+  const scrollHint = document.getElementById('scrollHint');
   const photoCard = document.getElementById('photoCard');
   const aboutTitleEl = document.getElementById('aboutTitle');
   const aboutDescEl = document.getElementById('aboutDesc');
@@ -315,6 +335,9 @@
     // 1. Hero: continuous fade-out.
     const heroProgress = clamp01(scrollY / (heroH * 0.72));
     if (heroDiv) heroDiv.style.opacity = 1 - heroProgress;
+    if (scrollHint && heroProgress > 0.001) {
+      scrollHint.style.opacity = Math.max(0, 0.55 - heroProgress * 6);
+    }
 
     // Work out the Projects section's live position first (used below both
     // to fade it in and to fade the About section back out as it's
