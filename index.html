@@ -10,19 +10,16 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: 'DM Sans', sans-serif; background: #F5F4F2; }
-        .topbar { position: sticky; top: 0; z-index: 100; background: #F5F4F2; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 2rem; }
+    .topbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: #F5F4F2; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 2rem; }
     .topbar-left { display: flex; align-items: center; gap: 2rem; }
-    .topbar-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #9E0D17; text-decoration: none; }
+    .topbar-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #9E0D17 !important; text-decoration: none; }
     .topbar-nav { display: flex; gap: 1.5rem; align-items: center; }
     .nav-link { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: #9E0D17 !important; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
     .nav-link:hover { opacity: 1; }
     .lang-btn { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; color: #9E0D17; background: transparent; border: 1.5px solid #9E0D17; padding: 5px 16px; border-radius: 30px; cursor: pointer; appearance: none; outline: none; transition: background 0.2s; }
     .lang-btn:hover { background: rgba(158,13,23,0.08); }
-    .topbar-left { display: flex; align-items: center; gap: 2rem; }
-    .topbar-nav { display: flex; gap: 1.5rem; align-items: center; }
-    .nav-link { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: #9E0D17; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
-    .nav-link:hover { opacity: 1; }
     .hero { width: 100%; height: 100vh; background: #F5F4F2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; position: sticky; top: 0; z-index: 0; }
     .hero-sub { font-family: 'Syne', sans-serif; font-weight: 400; font-size: 18px; color: #9E0D17; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease; margin-top: 0.75rem; }
     .hero-sub.visible { opacity: 0.7; }
@@ -45,7 +42,7 @@
     @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero-name { font-size: 40px; white-space: normal; } }
 
     /* ABOUT */
-    .about-section { position: relative; z-index: 1; background: #F5F4F2; padding: 4rem 2rem; min-height: 600px; display: flex; align-items: center; }
+    .about-section { position: relative; z-index: 1; background: #F5F4F2; padding: 8rem 2rem 2rem; min-height: 100vh; display: flex; align-items: center; }
     .about-inner { max-width: 860px; margin: 0 auto; padding-left: 440px; width: 100%; display: flex; flex-direction: column; justify-content: center; }
     .about-text { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 64px); color: #111; margin-bottom: 1.2rem; line-height: 1.2; }
     .about-desc { font-size: 17px; color: #444; line-height: 1.8; max-width: 620px; font-weight: 300; }
@@ -55,50 +52,41 @@
     .photo-card {
       position: absolute;
       left: 12rem;
-      top: -30px;
+      top: calc(50vh - 120px); /* vertically centers the 380px-tall photo, nudged down slightly */
       width: 400px;
       height: 380px;
       background: #9E0D17;
       border-radius: 16px;
       overflow: hidden;
-      transform: translateX(-100px);
+      transform: translateX(-60px);
       opacity: 0;
       visibility: hidden;
-      transition: transform 1.8s cubic-bezier(0.22,1,0.36,1), opacity 1.8s ease, visibility 1.8s ease;
+      will-change: transform, opacity;
     }
-    .photo-card.visible { transform: translateX(0); opacity: 1; visibility: visible; }
     .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .photo-contact { position: absolute; left: 12rem; top: 350px; width: 400px; padding: 1.5rem; background: #9E0D17; border-radius: 0 0 16px 16px; opacity: 0; transition: opacity 0.9s ease; }
-    .photo-contact-title { font-family: "Syne", sans-serif; font-weight: 800; font-size: 32px; color: #F5F4F2; margin-bottom: 1rem; }
-    .photo-contact-link { display: block; font-size: 17px; color: #F5F4F2; text-decoration: none; margin-bottom: 10px; font-weight: 500; }
-    .photo-contact-link:hover { opacity: 0.8; }
 
-    /* Scroll animations */
-    .fade-out { opacity: 1; transition: opacity 0.6s ease; }
-    .fade-out.hidden { opacity: 0; }
-
-    .fade-in { opacity: 0; transition: opacity 0.8s ease; visibility: hidden; }
-    .fade-in.visible { opacity: 1; visibility: visible; }
-    .slide-in-left { opacity: 0; transform: translateX(-80px) translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; visibility: hidden; }
-    .fade-in-up { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
-    .slide-in-left.visible { opacity: 1; transform: translateX(0) translateY(0); visibility: visible; }
+    /* Scroll-driven elements: no CSS transitions here on purpose — opacity
+       and transform are set directly in JS every frame, driven by actual
+       scroll position, so motion always matches exactly where you are on
+       the page (never a leftover animation still finishing after you've
+       stopped scrolling, and never a gap where nothing has appeared yet). */
+    .scroll-fade { opacity: 0; will-change: opacity, transform; }
   </style>
 </head>
 <body>
 <div id="page">
-      <div class="topbar">
+  <nav class="topbar" id="topbar">
     <div class="topbar-left">
       <a class="topbar-name" href="index.html">Fanus Michels</a>
       <div class="topbar-nav">
         <a class="nav-link" id="navAbout" href="#about-section">About Me</a>
         <a class="nav-link" id="navWork" href="#work-section">Projects</a>
+        <a class="nav-link" id="navContact" href="contact.html">Contact</a>
       </div>
     </div>
     <button class="lang-btn" id="langBtn" onclick="toggleLang()">HE</button>
-  </div>
-  </div>
-  <div class="hero fade-out" id="heroDiv">
+  </nav>
+<div class="hero" id="heroDiv">
     <div class="hero-name" id="heroName"></div>
     <div class="hero-sub" id="heroSub">Portfolio</div>
   </div>
@@ -108,54 +96,48 @@
     <div class="photo-card" id="photoCard">
       <img src="fanus-photo.jpeg" alt="Fanus Michels" />
     </div>
-    <div class="photo-contact">
-      <div class="photo-contact-title" data-he="צור קשר" data-en="Contact">Contact</div>
-      <a href="mailto:fanusnadawo@gmail.com" class="photo-contact-link">fanusnadawo@gmail.com</a>
-      <a href="tel:0545955190" class="photo-contact-link">054-5955190</a>
-      <a href="https://www.linkedin.com/in/fanus-michels-6a833a259" target="_blank" class="photo-contact-link">LinkedIn</a>
-    </div>
   </div>
 
   <!-- ABOUT SECTION -->
-  <div class="about-section fade-in" id="about-section">
+  <div class="about-section" id="about-section">
     <div class="about-inner">
-      <div class="about-text" id="aboutTitle">Hi,<br>I'm <span style="color:#9E0D17">Fanus</span></div>
-      <div class="about-desc" data-he="מעצבת חוויות דיגיטליות עם תשוקה לעולמות התוכן והתקשורת. נהנית ליצור חוויות בעלות משמעות ולעבוד עם אנשים כדי להפוך רעיונות לפתרונות יצירתיים וממוקדי משתמש." data-en="A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.">A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.</div>
+      <div class="about-text scroll-fade" id="aboutTitle">Hi,<br>I'm <span style="color:#9E0D17">Fanus</span></div>
+      <div class="about-desc scroll-fade" id="aboutDesc" data-he="מעצבת חוויות דיגיטליות עם תשוקה לעולמות התוכן והתקשורת. נהנית ליצור חוויות בעלות משמעות ולעבוד עם אנשים כדי להפוך רעיונות לפתרונות יצירתיים וממוקדי משתמש." data-en="A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.">A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.</div>
     </div>
   </div>
 
-  <div class="section" id="work-section">
+  <div class="section scroll-fade" id="work-section">
     <div class="section-label" id="sectionLabel">Projects</div>
     <div class="grid">
-      <a class="card" href="interactive-conjugation.html">
+      <a class="card scroll-fade" href="interactive-conjugation.html">
         <div class="card-img"><img src="conjugation-1.jpeg" alt="Present vs Past" /></div>
         <div class="card-info">
           <div class="card-title" data-he="הווה לעומת עבר" data-en="Present vs Past">Present vs Past</div>
           <div class="card-tool">Storyline 360</div>
         </div>
       </a>
-      <a class="card" href="sigd.html">
+      <a class="card scroll-fade" href="sigd.html">
         <div class="card-img"><img src="sigd-1.png" alt="Sigd" /></div>
         <div class="card-info">
           <div class="card-title" data-he="סיגד" data-en="Sigd">Sigd</div>
           <div class="card-tool">Canva</div>
         </div>
       </a>
-      <a class="card" href="forest-signs.html">
+      <a class="card scroll-fade" href="forest-signs.html">
         <div class="card-img"><img src="forest-1.jpeg" alt="Signs in the Forest" /></div>
         <div class="card-info">
           <div class="card-title" data-he="מותר ואסור ביער" data-en="Signs in the Forest">Signs in the Forest</div>
           <div class="card-tool">Storyline 360</div>
         </div>
       </a>
-      <a class="card" href="tiktok.html">
+      <a class="card scroll-fade" href="tiktok.html">
         <div class="card-img"><img src="tiktok-cover.png" alt="Promote On TikTak" /></div>
         <div class="card-info">
           <div class="card-title" data-he="קידום בטיקטק" data-en="Promote On TikTak">Promote On TikTak</div>
           <div class="card-tool">Genially</div>
         </div>
       </a>
-      <a class="card" href="hit-and-eat.html">
+      <a class="card scroll-fade" href="hit-and-eat.html">
         <div class="card-img"><img src="hit-eat.png" alt="HIT&amp;EAT" /></div>
         <div class="card-info">
           <div class="card-title">HIT&amp;EAT</div>
@@ -173,6 +155,14 @@
 </div>
 
 <script>
+  // Always land at the top of the page on refresh, instead of the browser
+  // restoring whatever scroll position the user was at before reloading.
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+
   // Typing sound
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let audioCtx;
@@ -246,53 +236,161 @@
     document.getElementById('langBtn').textContent = isEn ? 'HE' : 'EN';
     document.getElementById('page').style.direction = isEn ? 'ltr' : 'rtl';
     document.documentElement.setAttribute('lang', isEn ? 'en' : 'he');
-    document.getElementById('aboutTitle').innerHTML = isEn ? 'Hello,<br>I\'m Fanus' : 'היי,<br>אני פאנוס';
+    document.getElementById('aboutTitle').innerHTML = isEn
+      ? 'Hi,<br>I\'m <span style="color:#9E0D17">Fanus</span>'
+      : 'היי,<br>אני <span style="color:#9E0D17">פאנוס</span>';
+
     document.getElementById('sectionLabel').textContent = isEn ? 'Projects' : 'הפרויקטים שלי';
     document.getElementById('navAbout').textContent = isEn ? 'About Me' : 'אודות';
 
     document.getElementById('navWork').textContent = isEn ? 'Projects' : 'פרויקטים';
+    document.getElementById('navContact').textContent = isEn ? 'Contact' : 'צור קשר';
     document.querySelectorAll('[data-he]').forEach(el => {
       el.textContent = isEn ? el.dataset.en : el.dataset.he;
     });
   }
 
-  // Scroll animations
+  // Scroll animations — every value below is a pure function of scroll
+  // position (using a lerped value so it trails smoothly frame to frame).
+  // Nothing is triggered "once" and left to finish on its own timer, and
+  // nothing waits for a hard threshold — nothing here has a CSS transition
+  // either, since the lerp itself is what supplies the smoothing. That
+  // means wherever you stop scrolling, what you see always matches exactly
+  // how far you've scrolled — no leftover animation still playing, no gap
+  // where nothing has appeared yet.
+  let targetScrollY = window.scrollY;
+  let smoothScrollY = window.scrollY;
+  const LERP = 0.09; // lower = smoother/laggier, higher = snappier
+
   window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
+    targetScrollY = window.scrollY;
+  }, { passive: true });
 
-    // 1. Hero fade out
-    const heroDiv = document.getElementById('heroDiv');
-    if (heroDiv) {
-      const heroH = heroDiv.offsetHeight;
-      heroDiv.style.opacity = Math.max(0, 1 - scrollY / (heroH * 0.7));
+  const heroDiv = document.getElementById('heroDiv');
+  const photoCard = document.getElementById('photoCard');
+  const aboutTitleEl = document.getElementById('aboutTitle');
+  const aboutDescEl = document.getElementById('aboutDesc');
+  const workSection = document.getElementById('work-section');
+
+  // Once the About text/photo first reach full opacity while scrolling
+  // down, briefly pause scrolling (once only) so they're actually visible
+  // for a moment, instead of a fast scroll gesture carrying straight
+  // through the reveal before it's fully readable. Scrolling resumes
+  // completely normally afterward — this never blocks reaching Projects.
+  let aboutPauseTriggered = false;
+  const ABOUT_PAUSE_MS = 1200;
+
+  window.addEventListener('scroll', () => {
+    if (aboutPauseTriggered) return;
+    const heroHNow = heroDiv ? heroDiv.offsetHeight : window.innerHeight;
+    if (window.scrollY > heroHNow * 1.0) {
+      aboutPauseTriggered = true;
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(() => {
+        document.documentElement.style.overflow = '';
+      }, ABOUT_PAUSE_MS);
     }
+  }, { passive: true });
 
-    // 2. Photo card slide in/out on scroll
-    const photoCard = document.getElementById('photoCard');
-    const heroH2 = document.getElementById('heroDiv') ? document.getElementById('heroDiv').offsetHeight : 700;
-    const photoContact = document.querySelector('.photo-contact');
+  // Group project cards into their visual rows (2 per row, from the
+  // 2-column grid) so each row can reveal independently as it's approached,
+  // instead of the whole grid appearing at once.
+  const projectCards = Array.from(document.querySelectorAll('#work-section .card'));
+  const cardRows = [];
+  for (let i = 0; i < projectCards.length; i += 2) {
+    cardRows.push(projectCards.slice(i, i + 2));
+  }
+
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function smoothstep(t) { return t * t * (3 - 2 * t); }
+
+  function animateScroll() {
+    // Ease smoothScrollY toward targetScrollY
+    smoothScrollY += (targetScrollY - smoothScrollY) * LERP;
+    if (Math.abs(targetScrollY - smoothScrollY) < 0.05) smoothScrollY = targetScrollY;
+    const scrollY = smoothScrollY;
+
+    const heroH = heroDiv ? heroDiv.offsetHeight : window.innerHeight;
+
+    // 1. Hero: continuous fade-out.
+    const heroProgress = clamp01(scrollY / (heroH * 0.72));
+    if (heroDiv) heroDiv.style.opacity = 1 - heroProgress;
+
+    // Work out the Projects section's live position first (used below both
+    // to fade it in and to fade the About section back out as it's
+    // approached — from either direction of scrolling).
+    let workVirtualTop = Infinity;
+    if (workSection) {
+      const realRect = workSection.getBoundingClientRect();
+      const workDocTop = realRect.top + window.scrollY;
+      workVirtualTop = workDocTop - scrollY;
+    }
+    const exitStart = window.innerHeight * 0.85;
+    const exitEnd = window.innerHeight * 0.35;
+    const exitT = smoothstep(clamp01((workVirtualTop - exitEnd) / (exitStart - exitEnd)));
+
+    // 2. Photo card + about title: fade in on a range that starts *before*
+    // the hero finishes fading (overlapping its tail end), so there's
+    // never a moment where the hero is gone but nothing has appeared yet —
+    // and fade back out as the Projects section is approached, so the
+    // exit happens whichever way you're scrolling, not just scrolling up.
+    const enterT = smoothstep(clamp01((scrollY - heroH * 0.58) / (heroH * 0.42)));
+    const revealT = Math.min(enterT, exitT);
+
     if (photoCard) {
-      if (scrollY > heroH2 * 0.1) {
-        photoCard.classList.add('visible');
-        if (photoContact) { photoContact.style.opacity = '1'; photoContact.style.transition = 'opacity 0.9s ease'; }
-      } else {
-        photoCard.classList.remove('visible');
-        if (photoContact) { photoContact.style.opacity = '0'; }
-      }
+      photoCard.style.opacity = revealT;
+      photoCard.style.transform = 'translateX(' + ((1 - revealT) * -60) + 'px)';
+      photoCard.style.visibility = revealT > 0.01 ? 'visible' : 'hidden';
+    }
+    if (aboutTitleEl) {
+      aboutTitleEl.style.opacity = revealT;
+      aboutTitleEl.style.transform = 'translateY(' + ((1 - revealT) * 24) + 'px)';
     }
 
-    // 3. About section fade in/out based on position in viewport
-    const aboutDiv = document.getElementById('about-section');
-    if (aboutDiv) {
-      const rect = aboutDiv.getBoundingClientRect();
-      const inView = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15;
-      if (inView) {
-        aboutDiv.classList.add('visible');
-      } else {
-        aboutDiv.classList.remove('visible');
-      }
+    // 3. About paragraph: same idea, a touch further down so it trails
+    // just behind the title — still purely a function of scroll position,
+    // with the same enter/exit symmetry.
+    const enterDescT = smoothstep(clamp01((scrollY - heroH * 0.68) / (heroH * 0.5)));
+    const descT = Math.min(enterDescT, exitT);
+    if (aboutDescEl) {
+      aboutDescEl.style.opacity = descT;
+      aboutDescEl.style.transform = 'translateY(' + ((1 - descT) * 24) + 'px)';
     }
-  });
+
+    // 4. Projects section: continuous based on its live document position,
+    // so it only starts moving once you actually approach it while
+    // scrolling (never on page load) and fades back out just as smoothly
+    // if you scroll back up.
+    if (workSection) {
+      const startPoint = window.innerHeight * 0.95;
+      const endPoint = window.innerHeight * 0.35;
+      const workT = smoothstep(clamp01((startPoint - workVirtualTop) / (startPoint - endPoint)));
+      workSection.style.opacity = workT;
+      workSection.style.transform = 'translateY(' + ((1 - workT) * 24) + 'px)';
+    }
+
+    // 5. Each row of project cards reveals independently as it's
+    // approached, rather than the whole grid appearing at once. Uses the
+    // "translate" property (not "transform") for the offset so it doesn't
+    // fight with the cards' own hover lift, which uses "transform".
+    const rowStart = window.innerHeight * 0.92;
+    const rowEnd = window.innerHeight * 0.6;
+    cardRows.forEach(row => {
+      if (!row.length) return;
+      const rect = row[0].getBoundingClientRect();
+      const rowDocTop = rect.top + window.scrollY;
+      const rowVirtualTop = rowDocTop - scrollY;
+      const rowT = smoothstep(clamp01((rowStart - rowVirtualTop) / (rowStart - rowEnd)));
+      row.forEach(card => {
+        card.style.opacity = rowT;
+        card.style.translate = '0 ' + ((1 - rowT) * 28) + 'px';
+      });
+    });
+
+    requestAnimationFrame(animateScroll);
+  }
+  requestAnimationFrame(animateScroll);
+
 </script>
 </body>
 </html>

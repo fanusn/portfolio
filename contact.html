@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Fanus Michels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: #F5F4F2; color: #111; }
+    .topbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: #F5F4F2; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 2rem; }
+    .topbar-left { display: flex; align-items: center; gap: 2rem; }
+    .topbar-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #9E0D17 !important; text-decoration: none; }
+    .topbar-nav { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-link { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: #9E0D17 !important; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
+    .nav-link:hover { opacity: 1; }
+    .lang-btn { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; color: #9E0D17; background: transparent; border: 1.5px solid #9E0D17; padding: 5px 16px; border-radius: 30px; cursor: pointer; appearance: none; outline: none; transition: background 0.2s; }
+    .lang-btn:hover { background: rgba(158,13,23,0.08); }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 6rem 2rem 5rem; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+    .contact-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(36px, 6vw, 56px); color: #9E0D17; margin-bottom: 2.5rem; line-height: 1.1; }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-link { display: flex; align-items: center; gap: 14px; font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 400; color: #111; text-decoration: none; transition: color 0.2s, transform 0.2s; width: fit-content; }
+    .contact-link:hover { color: #9E0D17; transform: translateX(6px); }
+    [dir="rtl"] .contact-link:hover { transform: translateX(-6px); }
+    .contact-link .label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #999; font-family: 'Syne', sans-serif; min-width: 76px; }
+
+    footer { background: #F5F4F2; border-top: 0.5px solid rgba(0,0,0,0.08); padding: 1.5rem 2rem; }
+    .footer-inner { max-width: 760px; margin: 0 auto; }
+    .footer-copy { font-size: 13px; color: #aaa; }
+    @media (max-width: 560px) { .page { padding: 6rem 1.25rem 4rem; } .contact-link { flex-direction: column; align-items: flex-start; gap: 4px; } }
+  </style>
+</head>
+<body>
+<div id="page" style="direction:ltr;">
+  <nav class="topbar" id="topbar">
+    <div class="topbar-left">
+      <a class="topbar-name" href="index.html">Fanus Michels</a>
+      <div class="topbar-nav">
+        <a class="nav-link" id="navAbout" href="index.html#about-section">About Me</a>
+        <a class="nav-link" id="navWork" href="index.html#work-section">Projects</a>
+        <a class="nav-link" id="navContact" href="contact.html">Contact</a>
+      </div>
+    </div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">HE</button>
+  </nav>
+
+  <div class="page">
+    <div class="contact-title" data-he="בואו נדבר" data-en="Let's talk about it">Let's talk about it</div>
+
+    <div class="contact-links">
+      <a href="mailto:fanusnadawo@gmail.com" class="contact-link">
+        <span class="label" data-he="אימייל" data-en="Email">Email</span>
+        <span>fanusnadawo@gmail.com</span>
+      </a>
+      <a href="tel:0545955190" class="contact-link">
+        <span class="label" data-he="טלפון" data-en="Phone">Phone</span>
+        <span>054-5955190</span>
+      </a>
+      <a href="https://www.linkedin.com/in/fanus-nadau-6a833a259/" target="_blank" class="contact-link">
+        <span class="label">LinkedIn</span>
+        <span>LinkedIn</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 Fanus Michels</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  let isEn = true;
+  function toggleLang() {
+    isEn = !isEn;
+    document.getElementById('langBtn').textContent = isEn ? 'HE' : 'EN';
+    document.getElementById('page').style.direction = isEn ? 'ltr' : 'rtl';
+    document.documentElement.setAttribute('lang', isEn ? 'en' : 'he');
+    document.getElementById('navAbout').textContent = isEn ? 'About Me' : 'אודות';
+    document.getElementById('navWork').textContent = isEn ? 'Projects' : 'פרויקטים';
+    document.getElementById('navContact').textContent = isEn ? 'Contact' : 'צור קשר';
+    document.querySelectorAll('[data-he]').forEach(el => {
+      el.textContent = isEn ? el.dataset.en : el.dataset.he;
+    });
+  }
+</script>
+</body>
+</html>
