@@ -23,11 +23,11 @@
     .topbar-nav { display: flex; gap: 1.5rem; align-items: center; }
     .nav-link { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: #9E0D17; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
     .nav-link:hover { opacity: 1; }
-    .hero { width: 100%; height: 600px; background: #F5F4F2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; }
+    .hero { width: 100%; height: 100vh; background: #F5F4F2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; position: sticky; top: 0; z-index: 0; }
     .hero-sub { font-family: 'Syne', sans-serif; font-weight: 400; font-size: 18px; color: #9E0D17; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease; margin-top: 0.75rem; }
     .hero-sub.visible { opacity: 0.7; }
     .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 68px); color: #9E0D17; line-height: 1; white-space: nowrap; border-right: 3px solid #9E0D17; }
-    .section { background: #F5F4F2; padding: 2.5rem 2rem 4rem; }
+    .section { position: relative; z-index: 1; background: #F5F4F2; padding: 2.5rem 2rem 4rem; }
     .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .card { background: #fff; border-radius: 14px; overflow: hidden; cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; text-decoration: none; display: block; }
     .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); transform: translateY(-3px); }
@@ -39,13 +39,13 @@
     .card-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #111; }
     .card-tool { font-size: 11px; color: #999; margin-top: 3px; }
     .section-label { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: #111; max-width: 860px; margin: 0 auto 1.5rem; }
-    footer { background: #F5F4F2; border-top: 0.5px solid rgba(0,0,0,0.08); padding: 1.5rem 2rem; }
+    footer { position: relative; z-index: 1; background: #F5F4F2; border-top: 0.5px solid rgba(0,0,0,0.08); padding: 1.5rem 2rem; }
     .footer-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
     .footer-copy { font-size: 13px; color: #aaa; }
     @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero-name { font-size: 40px; white-space: normal; } }
 
     /* ABOUT */
-    .about-section { background: #F5F4F2; padding: 4rem 2rem; min-height: 600px; display: flex; align-items: center; }
+    .about-section { position: relative; z-index: 1; background: #F5F4F2; padding: 4rem 2rem; min-height: 600px; display: flex; align-items: center; }
     .about-inner { max-width: 860px; margin: 0 auto; padding-left: 440px; width: 100%; display: flex; flex-direction: column; justify-content: center; }
     .about-text { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 64px); color: #111; margin-bottom: 1.2rem; line-height: 1.2; }
     .about-desc { font-size: 17px; color: #444; line-height: 1.8; max-width: 620px; font-weight: 300; }
@@ -61,16 +61,28 @@
       background: #9E0D17;
       border-radius: 16px;
       overflow: hidden;
-      transform: translateX(-450px);
+      transform: translateX(-100px);
       opacity: 0;
-      transition: transform 0.8s cubic-bezier(0.22,1,0.36,1), opacity 0.8s ease;
+      visibility: hidden;
+      transition: transform 1.8s cubic-bezier(0.22,1,0.36,1), opacity 1.8s ease, visibility 1.8s ease;
     }
-    .photo-card.visible { transform: translateX(0); opacity: 1; }
+    .photo-card.visible { transform: translateX(0); opacity: 1; visibility: visible; }
     .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .photo-contact { position: absolute; left: 12rem; top: 350px; width: 400px; padding: 1.5rem; background: #9E0D17; border-radius: 0 0 16px 16px; }
+    .photo-contact { position: absolute; left: 12rem; top: 350px; width: 400px; padding: 1.5rem; background: #9E0D17; border-radius: 0 0 16px 16px; opacity: 0; transition: opacity 0.9s ease; }
     .photo-contact-title { font-family: "Syne", sans-serif; font-weight: 800; font-size: 32px; color: #F5F4F2; margin-bottom: 1rem; }
     .photo-contact-link { display: block; font-size: 17px; color: #F5F4F2; text-decoration: none; margin-bottom: 10px; font-weight: 500; }
     .photo-contact-link:hover { opacity: 0.8; }
+
+    /* Scroll animations */
+    .fade-out { opacity: 1; transition: opacity 0.6s ease; }
+    .fade-out.hidden { opacity: 0; }
+
+    .fade-in { opacity: 0; transition: opacity 0.8s ease; visibility: hidden; }
+    .fade-in.visible { opacity: 1; visibility: visible; }
+    .slide-in-left { opacity: 0; transform: translateX(-80px) translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; visibility: hidden; }
+    .fade-in-up { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in-up.visible { opacity: 1; transform: translateY(0); }
+    .slide-in-left.visible { opacity: 1; transform: translateX(0) translateY(0); visibility: visible; }
   </style>
 </head>
 <body>
@@ -86,7 +98,7 @@
     <button class="lang-btn" id="langBtn" onclick="toggleLang()">HE</button>
   </div>
   </div>
-  <div class="hero">
+  <div class="hero fade-out" id="heroDiv">
     <div class="hero-name" id="heroName"></div>
     <div class="hero-sub" id="heroSub">Portfolio</div>
   </div>
@@ -105,9 +117,9 @@
   </div>
 
   <!-- ABOUT SECTION -->
-  <div class="about-section" id="about-section">
+  <div class="about-section fade-in" id="about-section">
     <div class="about-inner">
-      <div class="about-text" id="aboutTitle">Hello,<br>I'm Fanus</div>
+      <div class="about-text" id="aboutTitle">Hi,<br>I'm <span style="color:#9E0D17">Fanus</span></div>
       <div class="about-desc" data-he="מעצבת חוויות דיגיטליות עם תשוקה לעולמות התוכן והתקשורת. נהנית ליצור חוויות בעלות משמעות ולעבוד עם אנשים כדי להפוך רעיונות לפתרונות יצירתיים וממוקדי משתמש." data-en="A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.">A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.</div>
     </div>
   </div>
@@ -116,21 +128,21 @@
     <div class="section-label" id="sectionLabel">Projects</div>
     <div class="grid">
       <a class="card" href="interactive-conjugation.html">
-        <div class="card-img"><img src="conjugation-1.jpeg" alt="פעלים בזמן עבר" /></div>
+        <div class="card-img"><img src="conjugation-1.jpeg" alt="Present vs Past" /></div>
         <div class="card-info">
           <div class="card-title" data-he="הווה לעומת עבר" data-en="Present vs Past">Present vs Past</div>
           <div class="card-tool">Storyline 360</div>
         </div>
       </a>
       <a class="card" href="sigd.html">
-        <div class="card-img"><img src="sigd-1.png" alt="סיגד" /></div>
+        <div class="card-img"><img src="sigd-1.png" alt="Sigd" /></div>
         <div class="card-info">
           <div class="card-title" data-he="סיגד" data-en="Sigd">Sigd</div>
           <div class="card-tool">Canva</div>
         </div>
       </a>
       <a class="card" href="forest-signs.html">
-        <div class="card-img"><img src="forest-1.jpeg" alt="מותר ואסור ביער" /></div>
+        <div class="card-img"><img src="forest-1.jpeg" alt="Signs in the Forest" /></div>
         <div class="card-info">
           <div class="card-title" data-he="מותר ואסור ביער" data-en="Signs in the Forest">Signs in the Forest</div>
           <div class="card-tool">Storyline 360</div>
@@ -161,42 +173,72 @@
 </div>
 
 <script>
+  // Typing sound
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx;
+
+  function playClick() {
+    try {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.025, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.003));
+      }
+      const src = audioCtx.createBufferSource();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 2000;
+      gain.gain.value = 0.08;
+      src.buffer = buf;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start();
+    } catch(e) {}
+  }
+
+  // Init audio on first interaction
+  document.addEventListener('click', function init() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    document.removeEventListener('click', init);
+  }, { once: true });
+  document.addEventListener('touchstart', function init() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    document.removeEventListener('touchstart', init);
+  }, { once: true });
+
   const typingText = 'Fanus Michels';
   const heroEl = document.getElementById('heroName');
 
-  if (sessionStorage.getItem('visited')) {
-    // כניסה חוזרת — מוצג הכל מיד
-    heroEl.textContent = typingText;
-    heroEl.style.borderRight = 'none';
-    document.getElementById('photoCard').classList.add('visible');
-    document.getElementById('heroSub').classList.add('visible');
-  } else {
-    // כניסה ראשונה — אנימציה
-    sessionStorage.setItem('visited', 'true');
-    heroEl.style.borderRight = '3px solid #9E0D17';
+  const isReturn = sessionStorage.getItem('visited');
+  sessionStorage.setItem('visited', 'true');
 
-    let ti = 0;
-    let cursorOn = true;
-    const cursorTimer = setInterval(() => {
-      if (ti >= typingText.length) { clearInterval(cursorTimer); heroEl.style.borderColor = 'transparent'; return; }
-      cursorOn = !cursorOn;
-      heroEl.style.borderColor = cursorOn ? '#9E0D17' : 'transparent';
-    }, 500);
+  heroEl.style.borderRight = '3px solid #9E0D17';
 
-    function typeChar() {
-      if (ti < typingText.length) {
-        heroEl.textContent += typingText[ti];
-        ti++;
-        setTimeout(typeChar, 110 + Math.random() * 50);
-      } else {
-        setTimeout(() => {
-          document.getElementById('photoCard').classList.add('visible');
-    document.getElementById('heroSub').classList.add('visible');
-        }, 200);
-      }
+  let ti = 0;
+  let cursorOn = true;
+  const cursorTimer = setInterval(() => {
+    if (ti >= typingText.length) { clearInterval(cursorTimer); heroEl.style.borderColor = 'transparent'; return; }
+    cursorOn = !cursorOn;
+    heroEl.style.borderColor = cursorOn ? '#9E0D17' : 'transparent';
+  }, 500);
+
+  function typeChar() {
+    if (ti < typingText.length) {
+      heroEl.textContent += typingText[ti];
+      if (isReturn) playClick();
+      ti++;
+      setTimeout(typeChar, 110 + Math.random() * 50);
+    } else {
+      setTimeout(() => {
+        // photoCard will be triggered by scroll
+        document.getElementById('heroSub').classList.add('visible');
+      }, 200);
     }
-    setTimeout(typeChar, 600);
   }
+  setTimeout(typeChar, 600);
 
   let isEn = true;
   function toggleLang() {
@@ -213,6 +255,44 @@
       el.textContent = isEn ? el.dataset.en : el.dataset.he;
     });
   }
+
+  // Scroll animations
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+
+    // 1. Hero fade out
+    const heroDiv = document.getElementById('heroDiv');
+    if (heroDiv) {
+      const heroH = heroDiv.offsetHeight;
+      heroDiv.style.opacity = Math.max(0, 1 - scrollY / (heroH * 0.7));
+    }
+
+    // 2. Photo card slide in/out on scroll
+    const photoCard = document.getElementById('photoCard');
+    const heroH2 = document.getElementById('heroDiv') ? document.getElementById('heroDiv').offsetHeight : 700;
+    const photoContact = document.querySelector('.photo-contact');
+    if (photoCard) {
+      if (scrollY > heroH2 * 0.1) {
+        photoCard.classList.add('visible');
+        if (photoContact) { photoContact.style.opacity = '1'; photoContact.style.transition = 'opacity 0.9s ease'; }
+      } else {
+        photoCard.classList.remove('visible');
+        if (photoContact) { photoContact.style.opacity = '0'; }
+      }
+    }
+
+    // 3. About section fade in/out based on position in viewport
+    const aboutDiv = document.getElementById('about-section');
+    if (aboutDiv) {
+      const rect = aboutDiv.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight * 0.85 && rect.bottom > window.innerHeight * 0.15;
+      if (inView) {
+        aboutDiv.classList.add('visible');
+      } else {
+        aboutDiv.classList.remove('visible');
+      }
+    }
+  });
 </script>
 </body>
 </html>
