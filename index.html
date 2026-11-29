@@ -3,417 +3,996 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fanus Michels</title>
+  <title>Fanus Michels — Portfolio</title>
+  <meta name="description" content="Fanus Michels — digital experience designer. Interactive learning units, e-learning, presentations and app design." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;700&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: #F5F4F2; }
-    .topbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: #F5F4F2; display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 2rem; }
-    .topbar-left { display: flex; align-items: center; gap: 2rem; }
-    .topbar-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: #9E0D17 !important; text-decoration: none; }
-    .topbar-nav { display: flex; gap: 1.5rem; align-items: center; }
-    .nav-link { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: #9E0D17 !important; text-decoration: none; opacity: 0.85; transition: opacity 0.2s; }
-    .nav-link:hover { opacity: 1; }
-    .lang-btn { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; color: #9E0D17; background: transparent; border: 1.5px solid #9E0D17; padding: 5px 16px; border-radius: 30px; cursor: pointer; appearance: none; outline: none; transition: background 0.2s; }
-    .lang-btn:hover { background: rgba(158,13,23,0.08); }
-    .hero { width: 100%; height: 100vh; background: #F5F4F2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.5rem; position: sticky; top: 0; z-index: 0; }
-    .hero-sub { font-family: 'Syne', sans-serif; font-weight: 400; font-size: 18px; color: #9E0D17; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0; transition: opacity 1s ease; margin-top: 0.75rem; }
-    .hero-sub.visible { opacity: 0.7; }
-    .scroll-hint { position: absolute; left: 50%; bottom: 3rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity 1s ease; }
-    .scroll-hint.visible { opacity: 0.55; }
-    .scroll-hint-track { position: relative; width: 2px; height: 42px; background: rgba(158, 13, 23, 0.28); overflow: hidden; }
-    .scroll-hint-dot { position: absolute; left: 50%; top: 0; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #9E0D17; animation: scrollDotMove 1.8s ease-in-out infinite; }
-    @keyframes scrollDotMove {
-      0% { top: 0; opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { top: 100%; opacity: 0; }
-    }
-    .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 68px); color: #9E0D17; line-height: 1; white-space: nowrap; border-right: 3px solid #9E0D17; }
-    .section { position: relative; z-index: 1; background: #F5F4F2; padding: 2.5rem 2rem 4rem; }
-    .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .card { background: #fff; border-radius: 14px; overflow: hidden; cursor: pointer; transition: box-shadow 0.2s, transform 0.2s; text-decoration: none; display: block; }
-    .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); transform: translateY(-3px); }
-    .card-img { width: 100%; height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; }
-    .card-img i { font-size: 26px; color: #bbb; }
-    .card-img span { font-size: 11px; color: #bbb; }
-    .card-info { padding: 1rem 1.1rem 1.2rem; }
-    .card-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: #111; }
-    .card-tool { font-size: 11px; color: #999; margin-top: 3px; }
-    .section-label { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: #111; max-width: 860px; margin: 0 auto 1.5rem; }
-    footer { position: relative; z-index: 1; background: #F5F4F2; border-top: 0.5px solid rgba(0,0,0,0.08); padding: 1.5rem 2rem; }
-    .footer-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .footer-copy { font-size: 13px; color: #aaa; }
-    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .hero-name { font-size: 40px; white-space: normal; } }
+/* ==========================================================
+   Fanus Michels — Portfolio
+   Shared styles for every page
+   ========================================================== */
 
-    /* ABOUT */
-    .about-section { position: relative; z-index: 1; background: #F5F4F2; padding: 8rem 2rem 2rem; min-height: 100vh; display: flex; align-items: center; }
-    .about-inner { max-width: 860px; margin: 0 auto; padding-left: 440px; width: 100%; display: flex; flex-direction: column; justify-content: center; }
-    .about-text { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(40px, 6vw, 64px); color: #111; margin-bottom: 1.2rem; line-height: 1.2; }
-    .about-desc { font-size: 17px; color: #444; line-height: 1.8; max-width: 620px; font-weight: 300; }
+:root {
+  --red: #9E0D17;
+  --red-dark: #7A0911;
+  --bg: #F5F4F2;
+  --surface: #FFFFFF;
+  --sunk: #ECEAE6;
+  --ink: #1A1A1A;
+  --text: #2B2B2B;
+  --muted: #6E6B66;
+  --line: rgba(26, 26, 26, 0.1);
 
-    /* FLOATING PHOTO */
-    .photo-float-wrap { position: relative; height: 0; z-index: 10; }
-    .photo-card {
-      position: absolute;
-      left: 12rem;
-      top: calc(50vh - 120px); /* vertically centers the 380px-tall photo, nudged down slightly */
-      width: 400px;
-      height: 380px;
-      background: #9E0D17;
-      border-radius: 16px;
-      overflow: hidden;
-      transform: translateX(-60px);
-      opacity: 0;
-      visibility: hidden;
-      will-change: transform, opacity;
-    }
-    .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
 
-    /* Scroll-driven elements: no CSS transitions here on purpose — opacity
-       and transform are set directly in JS every frame, driven by actual
-       scroll position, so motion always matches exactly where you are on
-       the page (never a leftover animation still finishing after you've
-       stopped scrolling, and never a gap where nothing has appeared yet). */
-    .scroll-fade { opacity: 0; will-change: opacity, transform; }
+  --maxw: 1040px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hebrew: Syne and DM Sans have no Hebrew glyphs, so Heebo takes over */
+html[lang="he"] {
+  --font-display: 'Heebo', 'Syne', sans-serif;
+  --font-body: 'Heebo', 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: var(--red); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 6px; }
+
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 244, 242, 0.88);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+.topbar.is-scrolled { border-bottom-color: var(--line); }
+
+.topbar-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 2rem;
+}
+.topbar-left { display: flex; align-items: center; gap: 2.25rem; }
+
+.topbar-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: var(--red);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar-nav { display: flex; gap: 1.5rem; }
+
+.nav-link {
+  position: relative;
+  padding: 4px 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--red);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s var(--ease);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+.lang-btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--red);
+  background: transparent;
+  border: 1.5px solid var(--red);
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-btn:hover { background: var(--red); color: var(--bg); }
+
+/* ---------- Shared bits ---------- */
+
+.block-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--red);
+  padding: 13px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+.btn:hover { background: var(--red-dark); transform: translateY(-2px); }
+.btn svg { width: 16px; height: 16px; }
+
+/* ---------- Reveal (only when JS is running) ---------- */
+
+.js .reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition: opacity 1s var(--ease), translate 1s var(--ease);
+}
+.js .reveal.from-side { translate: -80px 0; transition-duration: 1.6s; }
+html.js[dir="rtl"] .reveal.from-side { translate: 80px 0; }
+.js .reveal.is-visible { opacity: 1; translate: none; }
+
+/* ==========================================================
+   HOME
+   ========================================================== */
+
+.hero {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.5rem 4rem;
+}
+
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(44px, 10vw, 128px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--red);
+  white-space: nowrap;
+  min-height: 0.95em;
+  direction: ltr;
+}
+.hero-name.typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.8em;
+  margin-inline-start: 0.06em;
+  background: var(--red);
+  vertical-align: -0.04em;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-sub {
+  margin-top: 1.4rem;
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--red);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1s ease, transform 1s var(--ease);
+}
+html[lang="he"] .hero-sub { font-family: var(--font-display); letter-spacing: 0.1em; }
+.hero-sub.is-visible { opacity: 0.75; transform: none; }
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 1s ease 0.4s;
+}
+.scroll-cue.is-visible { opacity: 1; }
+.scroll-cue .line {
+  width: 1.5px;
+  height: 44px;
+  background: var(--red);
+  transform-origin: top;
+  animation: cue 2.2s var(--ease) infinite;
+}
+@keyframes cue {
+  0%   { transform: scaleY(0); opacity: 1; }
+  55%  { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* Sections slide up over the sticky hero, so they need a solid background */
+.home-section { position: relative; z-index: 1; background: var(--bg); }
+
+/* ---------- About ---------- */
+
+.about { padding: 7rem 2rem 6rem; overflow-x: clip; }
+
+.about-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  gap: 4.5rem;
+  align-items: center;
+}
+
+.profile-card {
+  background: var(--red);
+  color: var(--bg);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 70px -40px rgba(158, 13, 23, 0.6);
+}
+.profile-photo { aspect-ratio: 400 / 380; overflow: hidden; }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+.profile-contact { padding: 1.5rem 1.6rem 1.6rem; }
+.profile-contact h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 28px;
+  margin-bottom: 0.6rem;
+}
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(245, 244, 242, 0.2);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bg);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.contact-link:hover { opacity: 0.75; }
+.contact-link svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }
+
+.about-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(48px, 6.5vw, 80px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.about-title .accent { color: var(--red); }
+
+.about-desc {
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #3D3B38;
+  max-width: 32em;
+}
+
+.toolbox { margin: 2.25rem 0 2.5rem; }
+
+/* ---------- Projects ---------- */
+
+.work { padding: 4rem 2rem 7rem; }
+.work-inner { max-width: var(--maxw); margin: 0 auto; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 4.5vw, 52px);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: box-shadow 0.4s var(--ease);
+}
+.card:hover { box-shadow: 0 28px 50px -30px rgba(26, 26, 26, 0.35); }
+
+.card-img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--sunk); }
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.card:hover .card-img img { transform: scale(1.04); }
+
+.card-info { padding: 1.2rem 1.35rem 1.4rem; }
+.card-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+.card:hover .card-title { color: var(--red); }
+.card-type { font-size: 14px; color: var(--text); margin-top: 4px; }
+.card-tool { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* An odd last card spans the row, image beside text */
+@media (min-width: 701px) {
+  .grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid > .card:last-child:nth-child(odd) .card-info {
+    align-self: center;
+    padding: 2rem 2.5rem;
+  }
+  .grid > .card:last-child:nth-child(odd) .card-title { font-size: 28px; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 13px;
+  color: #8D8A85;
+}
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--red); }
+
+/* ==========================================================
+   PROJECT PAGES
+   ========================================================== */
+
+.page { max-width: 880px; margin: 0 auto; padding: 2.25rem 2rem 5rem; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--red); }
+.back-link svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
+.back-link:hover svg { transform: translateX(-3px); }
+html[dir="rtl"] .back-link svg { transform: scaleX(-1); }
+html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
+
+.project-header { margin-bottom: 2.25rem; }
+.project-type { font-size: 16px; color: var(--muted); margin-bottom: 0.5rem; }
+.project-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(42px, 7.5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--red);
+}
+
+/* Carousel */
+.carousel { margin-bottom: 3.75rem; }
+.carousel-viewport {
+  position: relative;
+  aspect-ratio: var(--ratio, 16 / 9);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--slide-bg, var(--sunk));
+  box-shadow: 0 40px 70px -50px rgba(26, 26, 26, 0.5);
+  touch-action: pan-y;
+}
+.carousel-track {
+  display: flex;
+  height: 100%;
+  direction: ltr;
+  transition: transform 0.6s var(--ease);
+}
+.carousel-slide { flex: 0 0 100%; height: 100%; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+.carousel-controls {
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.carousel-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+.carousel-btn:hover { opacity: 1; transform: scale(1.08); }
+.carousel-btn img { width: 100%; height: 100%; object-fit: contain; }
+
+.carousel-status { display: flex; align-items: center; gap: 14px; }
+.carousel-dots { display: flex; gap: 8px; }
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #CFCBC4;
+  cursor: pointer;
+  transition: width 0.4s var(--ease), background 0.3s;
+}
+.dot.active { width: 24px; background: var(--red); }
+.carousel-counter {
+  min-width: 3.2em;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Single image (HIT&EAT) */
+.project-image {
+  margin-bottom: 3.75rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--slide-bg, var(--sunk));
+  box-shadow: 0 40px 70px -50px rgba(26, 26, 26, 0.5);
+}
+.project-image img { width: 100%; height: auto; }
+
+/* Description + sidebar */
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 3.5rem;
+  margin-bottom: 4rem;
+}
+.project-desc { font-size: 18px; line-height: 1.85; color: var(--text); max-width: 36em; }
+.project-aside { display: flex; flex-direction: column; gap: 2.25rem; }
+
+/* Videos (TikTak) */
+.videos { margin-bottom: 4rem; }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 600px; }
+.video-wrap { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111; }
+.video-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+/* Previous / next project */
+.project-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 2.25rem;
+  border-top: 1.5px solid var(--ink);
+}
+.project-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 1.25rem 1.4rem;
+  border-radius: 14px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: box-shadow 0.3s var(--ease);
+}
+.project-nav a:hover { box-shadow: 0 20px 40px -26px rgba(26, 26, 26, 0.35); }
+.project-nav .next { text-align: end; }
+.project-nav small { font-size: 13px; color: var(--muted); }
+.project-nav strong {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+/* ---------- Hebrew type adjustments ---------- */
+
+html[lang="he"] .about-title,
+html[lang="he"] .section-title,
+html[lang="he"] .project-title,
+html[lang="he"] .card-title { letter-spacing: 0; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .profile-card { max-width: 400px; width: 100%; }
+  .project-body { grid-template-columns: 1fr; gap: 2.25rem; }
+}
+
+@media (max-width: 700px) {
+  .topbar-inner { padding: 0.75rem 1.25rem; }
+  .topbar-left { gap: 1.1rem; }
+  .topbar-nav { gap: 1rem; }
+  .topbar-name { font-size: 15px; }
+
+  .hero-name { white-space: normal; }
+  .about { padding: 5rem 1.25rem 4rem; }
+  .work { padding: 3rem 1.25rem 5rem; }
+  .grid { grid-template-columns: 1fr; gap: 20px; }
+
+  .page { padding: 1.75rem 1.25rem 4rem; }
+  .carousel-btn { width: 38px; height: 38px; }
+  .project-nav { grid-template-columns: 1fr; }
+  .video-grid { gap: 12px; }
+  .footer-inner { padding: 1.5rem 1.25rem; }
+}
+
+@media (max-width: 380px) {
+  .topbar-name { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; translate: none; }
+}
+
   </style>
+  <script>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      setTimeout(function () { if (!window.__portfolioReady) d.classList.remove('js'); }, 1500);
+      try { if (localStorage.getItem('lang') === 'he') { d.lang = 'he'; d.dir = 'rtl'; } } catch (e) {}
+    })();
+  </script>
 </head>
-<body>
-<div id="page">
-  <nav class="topbar" id="topbar">
-    <div class="topbar-left">
-      <a class="topbar-name" href="index.html">Fanus Michels</a>
-      <div class="topbar-nav">
-        <a class="nav-link" id="navAbout" href="#about-section">About Me</a>
-        <a class="nav-link" id="navWork" href="#work-section">Projects</a>
-        <a class="nav-link" id="navContact" href="contact.html">Contact</a>
+<body data-title-en="Fanus Michels — Portfolio" data-title-he="Fanus Michels — תיק עבודות">
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="topbar-name" href="index.html">Fanus Michels</a>
+        <nav class="topbar-nav" aria-label="Main">
+          <a class="nav-link" href="#about-section" data-en="About Me" data-he="אודות">About Me</a>
+          <a class="nav-link" href="#work-section" data-en="Projects" data-he="פרויקטים">Projects</a>
+        </nav>
       </div>
+      <button class="lang-btn" id="langBtn" type="button">HE</button>
     </div>
-    <button class="lang-btn" id="langBtn" onclick="toggleLang()">HE</button>
-  </nav>
-<div class="hero" id="heroDiv">
-    <div class="hero-name" id="heroName"></div>
-    <div class="hero-sub" id="heroSub">Portfolio</div>
-    <div class="scroll-hint" id="scrollHint">
-      <div class="scroll-hint-track">
-        <div class="scroll-hint-dot"></div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1 class="hero-name" id="heroName" aria-label="Fanus Michels">Fanus Michels</h1>
+      <p class="hero-sub" data-en="Portfolio" data-he="תיק עבודות">Portfolio</p>
+      <a class="scroll-cue" href="#about-section" aria-label="Scroll to About">
+        <span data-en="Scroll" data-he="גללו">Scroll</span>
+        <span class="line"></span>
+      </a>
+    </section>
+
+    <section class="home-section about" id="about-section">
+      <div class="about-inner">
+
+        <div class="profile-card reveal from-side">
+          <div class="profile-photo">
+            <img src="fanus-photo.jpeg" alt="Fanus Michels" />
+          </div>
+          <div class="profile-contact">
+            <h3 data-en="Contact" data-he="צור קשר">Contact</h3>
+            <a class="contact-link" href="mailto:fanusnadawo@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span class="ltr">fanusnadawo@gmail.com</span>
+            </a>
+            <a class="contact-link" href="tel:+972545955190">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              <span class="ltr">054-5955190</span>
+            </a>
+            <a class="contact-link" href="https://www.linkedin.com/in/fanus-michels-6a833a259" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <h2 class="about-title">
+            <span data-en="Hi," data-he="היי,">Hi,</span><br />
+            <span data-en="I'm" data-he="אני">I'm</span>
+            <span class="accent" data-en="Fanus" data-he="פאנוס">Fanus</span>
+          </h2>
+          <p class="about-desc"
+             data-he="מעצבת חוויות דיגיטליות עם תשוקה לעולמות התוכן והתקשורת. נהנית ליצור חוויות בעלות משמעות ולעבוד עם אנשים כדי להפוך רעיונות לפתרונות יצירתיים וממוקדי משתמש."
+             data-en="A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.">A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.</p>
+
+          <div class="toolbox">
+            <p class="block-label" data-en="Tools I work with" data-he="כלים שאני עובדת איתם">Tools I work with</p>
+            <div class="tools">
+              <span class="chip">Storyline 360</span>
+              <span class="chip">Adobe Illustrator</span>
+              <span class="chip">Adobe XD</span>
+              <span class="chip">Genially</span>
+              <span class="chip">Canva</span>
+              <span class="chip">CapCut</span>
+            </div>
+          </div>
+
+          <a class="btn" href="#work-section">
+            <span data-en="See my projects" data-he="לפרויקטים שלי">See my projects</span>
+          </a>
+        </div>
+
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- FLOATING PHOTO -->
-  <div class="photo-float-wrap">
-    <div class="photo-card" id="photoCard">
-      <img src="fanus-photo.jpeg" alt="Fanus Michels" />
-    </div>
-  </div>
+    <section class="home-section work" id="work-section">
+      <div class="work-inner">
+        <h2 class="section-title" data-en="Projects" data-he="הפרויקטים שלי">Projects</h2>
 
-  <!-- ABOUT SECTION -->
-  <div class="about-section" id="about-section">
-    <div class="about-inner">
-      <div class="about-text scroll-fade" id="aboutTitle">Hi,<br>I'm <span style="color:#9E0D17">Fanus</span></div>
-      <div class="about-desc scroll-fade" id="aboutDesc" data-he="מעצבת חוויות דיגיטליות עם תשוקה לעולמות התוכן והתקשורת. נהנית ליצור חוויות בעלות משמעות ולעבוד עם אנשים כדי להפוך רעיונות לפתרונות יצירתיים וממוקדי משתמש." data-en="A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.">A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.</div>
-    </div>
-  </div>
+        <div class="grid">
+          <a class="card" href="interactive-conjugation.html">
+            <div class="card-img"><img src="conjugation-1.jpeg" alt="" loading="lazy" /></div>
+            <div class="card-info">
+              <h3 class="card-title" data-en="Present vs Past" data-he="הווה לעומת עבר">Present vs Past</h3>
+              <p class="card-type" data-en="Interactive Hebrew learning unit" data-he="יחידת לימוד אינטראקטיבית בעברית">Interactive Hebrew learning unit</p>
+              <p class="card-tool">Storyline 360</p>
+            </div>
+          </a>
 
-  <div class="section scroll-fade" id="work-section">
-    <div class="section-label" id="sectionLabel">Projects</div>
-    <div class="grid">
-      <a class="card scroll-fade" href="interactive-conjugation.html">
-        <div class="card-img"><img src="conjugation-1.jpeg" alt="Present vs Past" /></div>
-        <div class="card-info">
-          <div class="card-title" data-he="הווה לעומת עבר" data-en="Present vs Past">Present vs Past</div>
-          <div class="card-tool">Storyline 360</div>
-        </div>
-      </a>
-      <a class="card scroll-fade" href="sigd.html">
-        <div class="card-img"><img src="sigd-1.png" alt="Sigd" /></div>
-        <div class="card-info">
-          <div class="card-title" data-he="סיגד" data-en="Sigd">Sigd</div>
-          <div class="card-tool">Canva</div>
-        </div>
-      </a>
-      <a class="card scroll-fade" href="forest-signs.html">
-        <div class="card-img"><img src="forest-1.jpeg" alt="Signs in the Forest" /></div>
-        <div class="card-info">
-          <div class="card-title" data-he="מותר ואסור ביער" data-en="Signs in the Forest">Signs in the Forest</div>
-          <div class="card-tool">Storyline 360</div>
-        </div>
-      </a>
-      <a class="card scroll-fade" href="tiktok.html">
-        <div class="card-img"><img src="tiktok-cover.png" alt="Promote On TikTak" /></div>
-        <div class="card-info">
-          <div class="card-title" data-he="קידום בטיקטק" data-en="Promote On TikTak">Promote On TikTak</div>
-          <div class="card-tool">Genially</div>
-        </div>
-      </a>
-      <a class="card scroll-fade" href="hit-and-eat.html">
-        <div class="card-img"><img src="hit-eat.png" alt="HIT&amp;EAT" /></div>
-        <div class="card-info">
-          <div class="card-title">HIT&amp;EAT</div>
-          <div class="card-tool">Adobe XD</div>
-        </div>
-      </a>
-    </div>
-  </div>
+          <a class="card" href="sigd.html">
+            <div class="card-img"><img src="sigd-1.png" alt="" loading="lazy" /></div>
+            <div class="card-info">
+              <h3 class="card-title" data-en="Sigd" data-he="סיגד">Sigd</h3>
+              <p class="card-type" data-en="Lecture, presentation and event branding" data-he="הרצאה, מצגת ומיתוג אירוע">Lecture, presentation and event branding</p>
+              <p class="card-tool">Canva</p>
+            </div>
+          </a>
 
-  <footer>
+          <a class="card" href="forest-signs.html">
+            <div class="card-img"><img src="forest-1.jpeg" alt="" loading="lazy" /></div>
+            <div class="card-info">
+              <h3 class="card-title" data-en="Signs in the Forest" data-he="מותר ואסור ביער">Signs in the Forest</h3>
+              <p class="card-type" data-en="Interactive Hebrew learning unit" data-he="יחידת לימוד אינטראקטיבית בעברית">Interactive Hebrew learning unit</p>
+              <p class="card-tool">Storyline 360</p>
+            </div>
+          </a>
+
+          <a class="card" href="tiktok.html">
+            <div class="card-img"><img src="tiktok-cover.png" alt="" loading="lazy" /></div>
+            <div class="card-info">
+              <h3 class="card-title" data-en="Promote On TikTak" data-he="קידום בטיקטק">Promote On TikTak</h3>
+              <p class="card-type" data-en="Mini online course" data-he="קורס מקוון קצר">Mini online course</p>
+              <p class="card-tool">Genially</p>
+            </div>
+          </a>
+
+          <a class="card" href="hit-and-eat.html">
+            <div class="card-img" style="background:#00B7A8;"><img src="hit-eat.png" alt="" loading="lazy" /></div>
+            <div class="card-info">
+              <h3 class="card-title">HIT&amp;EAT</h3>
+              <p class="card-type" data-en="Campus food app design" data-he="עיצוב אפליקציית אוכל לקמפוס">Campus food app design</p>
+              <p class="card-tool">Adobe XD</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-copy">© 2026 Fanus Michels</div>
+      <span>© 2026 Fanus Michels</span>
+      <div class="footer-links">
+        <a href="mailto:fanusnadawo@gmail.com" data-en="Email" data-he="מייל">Email</a>
+        <a href="https://www.linkedin.com/in/fanus-michels-6a833a259" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
-</div>
 
-<script>
-  // Always land at the top of the page on refresh, instead of the browser
-  // restoring whatever scroll position the user was at before reloading.
-  if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-  }
-  window.scrollTo(0, 0);
-  window.addEventListener('load', () => window.scrollTo(0, 0));
+  <script>
+/* Fanus Michels — Portfolio: shared behaviour for every page */
+(function () {
+  'use strict';
+  window.__portfolioReady = true;
 
-  // Typing sound
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let audioCtx;
+  // Order used for the previous / next links at the bottom of project pages
+  const PROJECTS = [
+    { slug: 'interactive-conjugation', en: 'Present vs Past', he: 'הווה לעומת עבר' },
+    { slug: 'sigd', en: 'Sigd', he: 'סיגד' },
+    { slug: 'forest-signs', en: 'Signs in the Forest', he: 'מותר ואסור ביער' },
+    { slug: 'tiktok', en: 'Promote On TikTak', he: 'קידום בטיקטק' },
+    { slug: 'hit-and-eat', en: 'HIT&EAT', he: 'HIT&EAT' }
+  ];
 
-  function playClick() {
-    try {
-      if (!audioCtx) audioCtx = new AudioCtx();
-      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.025, audioCtx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.003));
-      }
-      const src = audioCtx.createBufferSource();
-      const gain = audioCtx.createGain();
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'highpass';
-      filter.frequency.value = 2000;
-      gain.gain.value = 0.08;
-      src.buffer = buf;
-      src.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      src.start();
-    } catch(e) {}
-  }
+  const root = document.documentElement;
+  const body = document.body;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
 
-  // Init audio on first interaction
-  document.addEventListener('click', function init() {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    document.removeEventListener('click', init);
-  }, { once: true });
-  document.addEventListener('touchstart', function init() {
-    if (!audioCtx) audioCtx = new AudioCtx();
-    document.removeEventListener('touchstart', init);
-  }, { once: true });
-
-  const typingText = 'Fanus Michels';
-  const heroEl = document.getElementById('heroName');
-
-  const isReturn = sessionStorage.getItem('visited');
-  sessionStorage.setItem('visited', 'true');
-
-  heroEl.style.borderRight = '3px solid #9E0D17';
-
-  let ti = 0;
-  let cursorOn = true;
-  const cursorTimer = setInterval(() => {
-    if (ti >= typingText.length) { clearInterval(cursorTimer); heroEl.style.borderColor = 'transparent'; return; }
-    cursorOn = !cursorOn;
-    heroEl.style.borderColor = cursorOn ? '#9E0D17' : 'transparent';
-  }, 500);
-
-  function typeChar() {
-    if (ti < typingText.length) {
-      heroEl.textContent += typingText[ti];
-      if (isReturn) playClick();
-      ti++;
-      setTimeout(typeChar, 110 + Math.random() * 50);
-    } else {
-      setTimeout(() => {
-        // photoCard will be triggered by scroll
-        document.getElementById('heroSub').classList.add('visible');
-        setTimeout(() => {
-          const hint = document.getElementById('scrollHint');
-          if (hint) hint.classList.add('visible');
-        }, 500);
-      }, 200);
+  /* ---------- Previous / next project ---------- */
+  const projectNav = document.getElementById('projectNav');
+  if (projectNav && body.dataset.project) {
+    const i = PROJECTS.findIndex(p => p.slug === body.dataset.project);
+    if (i > -1) {
+      const n = PROJECTS.length;
+      const link = (p, cls, en, he) => {
+        const a = document.createElement('a');
+        a.className = cls;
+        a.href = p.slug + '.html';
+        const small = document.createElement('small');
+        small.dataset.en = en; small.dataset.he = he; small.textContent = en;
+        const strong = document.createElement('strong');
+        strong.dataset.en = p.en; strong.dataset.he = p.he; strong.textContent = p.en;
+        a.append(small, strong);
+        return a;
+      };
+      projectNav.append(
+        link(PROJECTS[(i - 1 + n) % n], 'prev', 'Previous project', 'הפרויקט הקודם'),
+        link(PROJECTS[(i + 1) % n], 'next', 'Next project', 'הפרויקט הבא')
+      );
     }
   }
-  setTimeout(typeChar, 600);
 
-  let isEn = true;
-  function toggleLang() {
-    isEn = !isEn;
-    document.getElementById('langBtn').textContent = isEn ? 'HE' : 'EN';
-    document.getElementById('page').style.direction = isEn ? 'ltr' : 'rtl';
-    document.documentElement.setAttribute('lang', isEn ? 'en' : 'he');
-    document.getElementById('aboutTitle').innerHTML = isEn
-      ? 'Hi,<br>I\'m <span style="color:#9E0D17">Fanus</span>'
-      : 'היי,<br>אני <span style="color:#9E0D17">פאנוס</span>';
+  /* ---------- Language (remembered across pages) ---------- */
+  let lang = store.get('lang') === 'he' ? 'he' : 'en';
 
-    document.getElementById('sectionLabel').textContent = isEn ? 'Projects' : 'הפרויקטים שלי';
-    document.getElementById('navAbout').textContent = isEn ? 'About Me' : 'אודות';
+  function applyLang() {
+    root.lang = lang;
+    root.dir = lang === 'he' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const t = el.dataset[lang];
+      if (t != null) el.textContent = t;
+    });
+    const title = lang === 'he' ? body.dataset.titleHe : body.dataset.titleEn;
+    if (title) document.title = title;
+    const btn = document.getElementById('langBtn');
+    if (btn) {
+      btn.textContent = lang === 'he' ? 'EN' : 'HE';
+      btn.setAttribute('aria-label', lang === 'he' ? 'Switch to English' : 'החלפה לעברית');
+    }
+  }
 
-    document.getElementById('navWork').textContent = isEn ? 'Projects' : 'פרויקטים';
-    document.getElementById('navContact').textContent = isEn ? 'Contact' : 'צור קשר';
-    document.querySelectorAll('[data-he]').forEach(el => {
-      el.textContent = isEn ? el.dataset.en : el.dataset.he;
+  const langBtn = document.getElementById('langBtn');
+  if (langBtn) {
+    langBtn.addEventListener('click', () => {
+      lang = lang === 'en' ? 'he' : 'en';
+      store.set('lang', lang);
+      applyLang();
     });
   }
+  applyLang();
 
-  // Scroll animations — every value below is a pure function of scroll
-  // position (using a lerped value so it trails smoothly frame to frame).
-  // Nothing is triggered "once" and left to finish on its own timer, and
-  // nothing waits for a hard threshold — nothing here has a CSS transition
-  // either, since the lerp itself is what supplies the smoothing. That
-  // means wherever you stop scrolling, what you see always matches exactly
-  // how far you've scrolled — no leftover animation still playing, no gap
-  // where nothing has appeared yet.
-  let targetScrollY = window.scrollY;
-  let smoothScrollY = window.scrollY;
-  const LERP = 0.09; // lower = smoother/laggier, higher = snappier
-
-  window.addEventListener('scroll', () => {
-    targetScrollY = window.scrollY;
-  }, { passive: true });
-
-  const heroDiv = document.getElementById('heroDiv');
-  const scrollHint = document.getElementById('scrollHint');
-  const photoCard = document.getElementById('photoCard');
-  const aboutTitleEl = document.getElementById('aboutTitle');
-  const aboutDescEl = document.getElementById('aboutDesc');
-  const workSection = document.getElementById('work-section');
-
-  // Once the About text/photo first reach full opacity while scrolling
-  // down, briefly pause scrolling (once only) so they're actually visible
-  // for a moment, instead of a fast scroll gesture carrying straight
-  // through the reveal before it's fully readable. Scrolling resumes
-  // completely normally afterward — this never blocks reaching Projects.
-  let aboutPauseTriggered = false;
-  const ABOUT_PAUSE_MS = 1200;
-
-  window.addEventListener('scroll', () => {
-    if (aboutPauseTriggered) return;
-    const heroHNow = heroDiv ? heroDiv.offsetHeight : window.innerHeight;
-    if (window.scrollY > heroHNow * 1.0) {
-      aboutPauseTriggered = true;
-      document.documentElement.style.overflow = 'hidden';
-      setTimeout(() => {
-        document.documentElement.style.overflow = '';
-      }, ABOUT_PAUSE_MS);
-    }
-  }, { passive: true });
-
-  // Group project cards into their visual rows (2 per row, from the
-  // 2-column grid) so each row can reveal independently as it's approached,
-  // instead of the whole grid appearing at once.
-  const projectCards = Array.from(document.querySelectorAll('#work-section .card'));
-  const cardRows = [];
-  for (let i = 0; i < projectCards.length; i += 2) {
-    cardRows.push(projectCards.slice(i, i + 2));
+  /* ---------- Top bar border + hero fade on scroll ---------- */
+  const topbar = document.getElementById('topbar');
+  const hero = document.getElementById('hero');
+  function onScroll() {
+    const y = window.scrollY;
+    if (topbar) topbar.classList.toggle('is-scrolled', y > 8);
+    if (hero) hero.style.opacity = Math.max(0, 1 - y / (hero.offsetHeight * 0.7));
   }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
-  function smoothstep(t) { return t * t * (3 - 2 * t); }
-
-  function animateScroll() {
-    // Ease smoothScrollY toward targetScrollY
-    smoothScrollY += (targetScrollY - smoothScrollY) * LERP;
-    if (Math.abs(targetScrollY - smoothScrollY) < 0.05) smoothScrollY = targetScrollY;
-    const scrollY = smoothScrollY;
-
-    const heroH = heroDiv ? heroDiv.offsetHeight : window.innerHeight;
-
-    // 1. Hero: continuous fade-out.
-    const heroProgress = clamp01(scrollY / (heroH * 0.72));
-    if (heroDiv) heroDiv.style.opacity = 1 - heroProgress;
-    if (scrollHint && heroProgress > 0.001) {
-      scrollHint.style.opacity = Math.max(0, 0.55 - heroProgress * 6);
-    }
-
-    // Work out the Projects section's live position first (used below both
-    // to fade it in and to fade the About section back out as it's
-    // approached — from either direction of scrolling).
-    let workVirtualTop = Infinity;
-    if (workSection) {
-      const realRect = workSection.getBoundingClientRect();
-      const workDocTop = realRect.top + window.scrollY;
-      workVirtualTop = workDocTop - scrollY;
-    }
-    const exitStart = window.innerHeight * 0.85;
-    const exitEnd = window.innerHeight * 0.35;
-    const exitT = smoothstep(clamp01((workVirtualTop - exitEnd) / (exitStart - exitEnd)));
-
-    // 2. Photo card + about title: fade in on a range that starts *before*
-    // the hero finishes fading (overlapping its tail end), so there's
-    // never a moment where the hero is gone but nothing has appeared yet —
-    // and fade back out as the Projects section is approached, so the
-    // exit happens whichever way you're scrolling, not just scrolling up.
-    const enterT = smoothstep(clamp01((scrollY - heroH * 0.58) / (heroH * 0.42)));
-    const revealT = Math.min(enterT, exitT);
-
-    if (photoCard) {
-      photoCard.style.opacity = revealT;
-      photoCard.style.transform = 'translateX(' + ((1 - revealT) * -60) + 'px)';
-      photoCard.style.visibility = revealT > 0.01 ? 'visible' : 'hidden';
-    }
-    if (aboutTitleEl) {
-      aboutTitleEl.style.opacity = revealT;
-      aboutTitleEl.style.transform = 'translateY(' + ((1 - revealT) * 24) + 'px)';
-    }
-
-    // 3. About paragraph: same idea, a touch further down so it trails
-    // just behind the title — still purely a function of scroll position,
-    // with the same enter/exit symmetry.
-    const enterDescT = smoothstep(clamp01((scrollY - heroH * 0.68) / (heroH * 0.5)));
-    const descT = Math.min(enterDescT, exitT);
-    if (aboutDescEl) {
-      aboutDescEl.style.opacity = descT;
-      aboutDescEl.style.transform = 'translateY(' + ((1 - descT) * 24) + 'px)';
-    }
-
-    // 4. Projects section: continuous based on its live document position,
-    // so it only starts moving once you actually approach it while
-    // scrolling (never on page load) and fades back out just as smoothly
-    // if you scroll back up.
-    if (workSection) {
-      const startPoint = window.innerHeight * 0.95;
-      const endPoint = window.innerHeight * 0.35;
-      const workT = smoothstep(clamp01((startPoint - workVirtualTop) / (startPoint - endPoint)));
-      workSection.style.opacity = workT;
-      workSection.style.transform = 'translateY(' + ((1 - workT) * 24) + 'px)';
-    }
-
-    // 5. Each row of project cards reveals independently as it's
-    // approached, rather than the whole grid appearing at once. Uses the
-    // "translate" property (not "transform") for the offset so it doesn't
-    // fight with the cards' own hover lift, which uses "transform".
-    const rowStart = window.innerHeight * 0.92;
-    const rowEnd = window.innerHeight * 0.6;
-    cardRows.forEach(row => {
-      if (!row.length) return;
-      const rect = row[0].getBoundingClientRect();
-      const rowDocTop = rect.top + window.scrollY;
-      const rowVirtualTop = rowDocTop - scrollY;
-      const rowT = smoothstep(clamp01((rowStart - rowVirtualTop) / (rowStart - rowEnd)));
-      row.forEach(card => {
-        card.style.opacity = rowT;
-        card.style.translate = '0 ' + ((1 - rowT) * 28) + 'px';
+  /* ---------- Reveal on scroll ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
       });
+    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ---------- Carousels ---------- */
+  const carousels = document.querySelectorAll('[data-carousel]');
+  carousels.forEach(c => {
+    const track = c.querySelector('.carousel-track');
+    const viewport = c.querySelector('.carousel-viewport');
+    const slides = Array.from(track.children);
+    const total = slides.length;
+    const dotsWrap = c.querySelector('.carousel-dots');
+    const counter = c.querySelector('.carousel-counter');
+    const pad = n => String(n).padStart(2, '0');
+    let current = 0;
+
+    const dots = slides.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Image ' + (i + 1));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+      return d;
     });
 
-    requestAnimationFrame(animateScroll);
-  }
-  requestAnimationFrame(animateScroll);
+    function goTo(n) {
+      current = ((n % total) + total) % total;
+      track.style.transform = 'translateX(-' + current * 100 + '%)';
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+        d.setAttribute('aria-current', i === current ? 'true' : 'false');
+      });
+      if (counter) counter.textContent = pad(current + 1) + ' / ' + pad(total);
+    }
 
-</script>
+    c.querySelector('[data-prev]').addEventListener('click', () => goTo(current - 1));
+    c.querySelector('[data-next]').addEventListener('click', () => goTo(current + 1));
+
+    let startX = 0;
+    viewport.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+    });
+
+    if (carousels.length === 1) {
+      document.addEventListener('keydown', e => {
+        if (e.target.closest('input, textarea, select')) return;
+        if (e.key === 'ArrowLeft') goTo(current - 1);
+        if (e.key === 'ArrowRight') goTo(current + 1);
+      });
+    }
+
+    goTo(0);
+  });
+
+  /* ---------- Home: typing name ---------- */
+  const heroName = document.getElementById('heroName');
+  if (heroName) {
+    const text = 'Fanus Michels';
+    const finish = () => {
+      heroName.classList.remove('typing');
+      document.querySelectorAll('.hero-sub, .scroll-cue').forEach(el => el.classList.add('is-visible'));
+    };
+
+    // Soft key click, only on return visits (as before)
+    let isReturn = false;
+    try {
+      isReturn = !!sessionStorage.getItem('visited');
+      sessionStorage.setItem('visited', 'true');
+    } catch (e) {}
+
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx;
+    const initAudio = () => { if (!audioCtx && AudioCtx) audioCtx = new AudioCtx(); };
+    document.addEventListener('click', initAudio, { once: true });
+    document.addEventListener('touchstart', initAudio, { once: true, passive: true });
+
+    function playClick() {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.025, audioCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.003));
+        }
+        const src = audioCtx.createBufferSource();
+        const gain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 2000;
+        gain.gain.value = 0.08;
+        src.buffer = buf;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start();
+      } catch (e) {}
+    }
+
+    if (reduceMotion) {
+      heroName.textContent = text;
+      finish();
+    } else {
+      heroName.textContent = '';
+      heroName.classList.add('typing');
+      let i = 0;
+      const type = () => {
+        if (i < text.length) {
+          heroName.textContent += text[i++];
+          if (isReturn) playClick();
+          setTimeout(type, 110 + Math.random() * 50);
+        } else {
+          setTimeout(finish, 300);
+        }
+      };
+      setTimeout(type, 600);
+    }
+  }
+})();
+
+  </script>
 </body>
 </html>
