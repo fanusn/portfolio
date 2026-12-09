@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fanus Michels</title>
-  <meta name="description" content="A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions." />
+  <meta name="description" content="A digital experience designer with a passion for content, communication, and people. I enjoy creating meaningful experiences, exploring new ideas and technologies, and collaborating with others to turn ideas into engaging, thoughtful, and user-centered solutions." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=DM+Sans:wght@100;300;400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -56,16 +56,17 @@
 }
 
     /* Hero */
-    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; align-content: start; column-gap: 3rem; text-align: left; padding: 18vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
+    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2.25rem; text-align: left; padding: 13vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
     .hero-text { min-width: 0; }
     .hero-name { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif; font-weight: 600; font-size: clamp(46px, 8.75vw, 116px); color: #000; line-height: 1; white-space: nowrap; min-height: 1em; }
     .caret { display: inline-block; width: 3px; height: 0.8em; margin-left: 0; background: #000; vertical-align: -0.02em; visibility: hidden; }
     .caret.on { visibility: visible; }
-    .hero-photo { width: clamp(200px, 21vw, 300px); aspect-ratio: 400 / 440; border-radius: 16px; overflow: hidden; }
+    .hero-photo { width: clamp(150px, 14vw, 210px); aspect-ratio: 400 / 440; border-radius: 16px; overflow: hidden; }
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-    .js .hero-photo { opacity: 0; transform: translateX(40px); transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .js .hero-photo { opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .hero-photo.visible { opacity: 1 !important; transform: none !important; }
-    .hero-bio { margin-top: 2rem; max-width: 560px; font-size: 18px; font-weight: 300; line-height: 1.8; color: #000; }
+    .hero-bio .line { display: block; }
+    .hero-bio { margin-top: 2rem; max-width: none; font-size: 18px; font-weight: 300; line-height: 1.8; color: #000; }
     .js .hero-bio { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
     .js .hero-bio { transition-delay: 0.25s; }
     .hero-bio.visible { opacity: 1 !important; transform: none !important; }
@@ -90,10 +91,14 @@
 .footer-links a:hover { color: #9E0E17; }
 @media (max-width: 600px) { .footer-inner { padding: 1.5rem 1.25rem; } }
 
+    @media (max-width: 1100px) and (min-width: 561px) {
+      .hero-bio { font-size: 16px; }
+    }
     @media (max-width: 560px) {
-      .hero { grid-template-columns: 1fr; row-gap: 2rem; padding: 12vh 1.25rem 0 8vw; }
-      .hero-photo { width: min(180px, 45vw); }
+      .hero { gap: 1.75rem; padding: 10vh 1.25rem 0 8vw; }
+      .hero-photo { width: min(140px, 38vw); }
       .hero-bio { font-size: 17px; }
+      .hero-bio .line { display: inline; }
       .section { padding: 2rem 1.25rem 3rem; }
       .grid { grid-template-columns: 1fr; }
     }
@@ -123,11 +128,11 @@
 
   <main>
     <section class="hero" id="about">
+      <div class="hero-photo" id="heroPhoto"><img src="fanus-photo.jpeg" alt="Fanus Michels" /></div>
       <div class="hero-text">
         <h1 class="hero-name" aria-label="Fanus Michels"><span id="heroName" aria-hidden="true">Fanus Michels</span><span class="caret" id="caret" aria-hidden="true"></span></h1>
-        <p class="hero-bio" id="heroBio">A digital experience designer with a passion for content and communication. I enjoy creating meaningful experiences and collaborating with people to turn ideas into engaging and user-centered solutions.</p>
+        <p class="hero-bio" id="heroBio"><span class="line">A digital experience designer with a passion for content, communication, and people.</span> <span class="line">I enjoy creating meaningful experiences, exploring new ideas and technologies,</span> <span class="line">and collaborating with others to turn ideas into engaging, thoughtful, and user-centered solutions.</span></p>
       </div>
-      <div class="hero-photo" id="heroPhoto"><img src="fanus-photo.jpeg" alt="Fanus Michels" /></div>
     </section>
 
     <section class="section" id="work-section">
@@ -205,9 +210,10 @@
     var el = document.getElementById('heroName');
     var reveal = function () {
       document.getElementById('heroBio').classList.add('visible');
-      document.getElementById('heroPhoto').classList.add('visible');
     };
     var caret = document.getElementById('caret');
+    // Photo fades in first, then the name is typed underneath it
+    document.getElementById('heroPhoto').classList.add('visible');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reveal(); return; }
 
     var isReturn = false;
@@ -245,7 +251,7 @@
         if (++steps >= 6) { clearInterval(blink); caret.classList.remove('on'); }
       }, 450);
     }
-    (function typeChar() {
+    setTimeout(function typeChar() {
       if (ti < text.length) {
         el.textContent += text[ti++];
         if (isReturn) playClick();
@@ -254,7 +260,7 @@
         finishCaret();
         setTimeout(reveal, 200);
       }
-    })();
+    }, 700);
   })();
 </script>
 </body>
