@@ -7,7 +7,7 @@
   <meta name="description" content="A lecture I initiated and designed at work about Sigd — an Ethiopian Jewish holiday marking the acceptance of the Torah and the longing for Zion. As part of the project I designed a comprehensive presentation about the holiday&#x27;s origins and traditions, and created branding for the refreshments table served at the end of the event." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;700&family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=DM+Sans:wght@100;300;400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet" />
   <style>
 /* ==========================================================
    Fanus Michels — Portfolio
@@ -15,26 +15,27 @@
    ========================================================== */
 
 :root {
-  --red: #9E0D17;
-  --red-dark: #7A0911;
-  --bg: #F5F4F2;
+  --red: #9E0E17;
+  --red-dark: #7A0A12;
+  --bg: #FFFFFF;
   --surface: #FFFFFF;
-  --sunk: #ECEAE6;
-  --ink: #1A1A1A;
-  --text: #2B2B2B;
-  --muted: #6E6B66;
-  --line: rgba(26, 26, 26, 0.1);
+  --sunk: #FFFFFF;
+  --ink: #000000;
+  --text: #000000;
+  --muted: #000000;
+  --line: rgba(0, 0, 0, 0.12);
 
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'DM Sans', 'Heebo', sans-serif;
+  --font-body: 'DM Sans', 'Heebo', sans-serif;
+  --font-heading: 'Cormorant Garamond', 'Frank Ruhl Libre', serif;
 
   --maxw: 1040px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Hebrew: Syne and DM Sans have no Hebrew glyphs, so Heebo takes over */
+/* Hebrew: DM Sans has no Hebrew glyphs, so Heebo takes over */
 html[lang="he"] {
-  --font-display: 'Heebo', 'Syne', sans-serif;
+  --font-display: 'Heebo', 'DM Sans', sans-serif;
   --font-body: 'Heebo', 'DM Sans', sans-serif;
 }
 
@@ -58,80 +59,46 @@ a { color: inherit; }
 
 .ltr { direction: ltr; unicode-bidi: isolate; }
 
-/* ---------- Top bar ---------- */
-
+/* ---------- Top menu (identical on every page) ---------- */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 244, 242, 0.88);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  backdrop-filter: saturate(1.4) blur(12px);
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease;
 }
-.topbar.is-scrolled { border-bottom-color: var(--line); }
-
-.topbar-inner {
-  max-width: var(--maxw);
-  margin: 0 auto;
+.topbar.is-scrolled { border-bottom-color: rgba(0, 0, 0, 0.12); }
+.topbar-nav {
+  direction: ltr;
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem 2rem;
+  gap: 2rem;
+  padding: 1.1rem 2rem;
 }
-.topbar-left { display: flex; align-items: center; gap: 2.25rem; }
-
-.topbar-name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: -0.01em;
-  color: var(--red);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.topbar-nav { display: flex; gap: 1.5rem; }
-
 .nav-link {
-  position: relative;
-  padding: 4px 0;
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--red);
+  font-family: 'DM Sans', 'Heebo', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1;
+  color: #000000;
   text-decoration: none;
   white-space: nowrap;
+  transition: color 0.2s ease;
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 1.5px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s var(--ease);
+.nav-link:hover,
+.nav-link:focus-visible { color: #9E0E17; }
+@media (max-width: 600px) {
+  .topbar-nav { gap: 1.1rem; padding: 1rem 1.25rem; }
+  .nav-link { font-size: 14px; }
 }
-.nav-link:hover::after { transform: scaleX(1); }
-
-.lang-btn {
-  font-family: 'Syne', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--red);
-  background: transparent;
-  border: 1.5px solid var(--red);
-  padding: 6px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+@media (max-width: 380px) {
+  .topbar-nav { gap: 0.85rem; padding: 1rem; }
+  .nav-link { font-size: 13px; }
 }
-.lang-btn:hover { background: var(--red); color: var(--bg); }
 
 /* ---------- Shared bits ---------- */
 
@@ -201,8 +168,8 @@ html.js[dir="rtl"] .reveal.from-side { translate: 80px 0; }
 }
 
 .hero-name {
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: clamp(44px, 10vw, 128px);
   line-height: 0.95;
   letter-spacing: -0.04em;
@@ -225,7 +192,7 @@ html.js[dir="rtl"] .reveal.from-side { translate: 80px 0; }
 
 .hero-sub {
   margin-top: 1.4rem;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.4em;
@@ -316,8 +283,8 @@ html[lang="he"] .hero-sub { font-family: var(--font-display); letter-spacing: 0.
 .contact-link svg { width: 18px; height: 18px; flex: none; opacity: 0.85; }
 
 .about-title {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: clamp(48px, 6.5vw, 80px);
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -330,7 +297,7 @@ html[lang="he"] .hero-sub { font-family: var(--font-display); letter-spacing: 0.
   font-size: 18px;
   font-weight: 300;
   line-height: 1.8;
-  color: #3D3B38;
+  color: var(--text);
   max-width: 32em;
 }
 
@@ -342,8 +309,8 @@ html[lang="he"] .hero-sub { font-family: var(--font-display); letter-spacing: 0.
 .work-inner { max-width: var(--maxw); margin: 0 auto; }
 
 .section-title {
-  font-family: var(--font-display);
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-weight: 600;
   font-size: clamp(36px, 4.5vw, 52px);
   letter-spacing: -0.03em;
   color: var(--ink);
@@ -419,7 +386,7 @@ html[lang="he"] .hero-sub { font-family: var(--font-display); letter-spacing: 0.
   flex-wrap: wrap;
   gap: 1rem;
   font-size: 13px;
-  color: #8D8A85;
+  color: var(--text);
 }
 .footer-links { display: flex; gap: 1.5rem; }
 .footer-links a { color: var(--text); text-decoration: none; transition: color 0.2s; }
@@ -452,12 +419,12 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
 .project-header { margin-bottom: 2.25rem; }
 .project-type { font-size: 16px; color: var(--muted); margin-bottom: 0.5rem; }
 .project-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(42px, 7.5vw, 76px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  color: var(--red);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(48px, 8.5vw, 86px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 /* Carousel */
@@ -509,14 +476,14 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #CFCBC4;
+  background: rgba(0, 0, 0, 0.2);
   cursor: pointer;
   transition: width 0.4s var(--ease), background 0.3s;
 }
 .dot.active { width: 24px; background: var(--red); }
 .carousel-counter {
   min-width: 3.2em;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 700;
   color: var(--muted);
@@ -546,7 +513,7 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
 /* Videos (TikTak) */
 .videos { margin-bottom: 4rem; }
 .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 600px; }
-.video-wrap { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #111; }
+.video-wrap { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: #000; }
 .video-wrap iframe { width: 100%; height: 100%; border: 0; }
 
 /* Previous / next project */
@@ -564,9 +531,11 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   padding: 1.25rem 1.4rem;
   border-radius: 14px;
   background: var(--surface);
+  border: 1px solid var(--line);
   text-decoration: none;
   transition: box-shadow 0.3s var(--ease);
 }
+.project-nav a:hover strong { color: var(--red); }
 .project-nav a:hover { box-shadow: 0 20px 40px -26px rgba(26, 26, 26, 0.35); }
 .project-nav .next { text-align: end; }
 .project-nav small { font-size: 13px; color: var(--muted); }
@@ -574,7 +543,7 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   font-family: var(--font-display);
   font-size: 19px;
   font-weight: 700;
-  color: var(--red);
+  color: var(--ink);
 }
 
 /* ---------- Hebrew type adjustments ---------- */
@@ -625,23 +594,18 @@ html[lang="he"] .card-title { letter-spacing: 0; }
     (function () {
       var d = document.documentElement; d.classList.add('js');
       setTimeout(function () { if (!window.__portfolioReady) d.classList.remove('js'); }, 1500);
-      try { if (localStorage.getItem('lang') === 'he') { d.lang = 'he'; d.dir = 'rtl'; } } catch (e) {}
     })();
   </script>
 </head>
 <body data-project="sigd" data-title-en="Sigd — Fanus Michels" data-title-he="סיגד — Fanus Michels">
 
   <header class="topbar" id="topbar">
-    <div class="topbar-inner">
-      <div class="topbar-left">
-        <a class="topbar-name" href="index.html">Fanus Michels</a>
-        <nav class="topbar-nav" aria-label="Main">
-          <a class="nav-link" href="index.html#about-section" data-en="About Me" data-he="אודות">About Me</a>
-          <a class="nav-link" href="index.html#work-section" data-en="Projects" data-he="פרויקטים">Projects</a>
-        </nav>
-      </div>
-      <button class="lang-btn" id="langBtn" type="button">HE</button>
-    </div>
+    <nav class="topbar-nav" aria-label="Main">
+      <a class="nav-link" href="index.html">Fanus Michels</a>
+      <a class="nav-link" href="index.html#about">About Me</a>
+      <a class="nav-link" href="index.html#work-section">Projects</a>
+      <a class="nav-link" href="contact.html">Contact</a>
+    </nav>
   </header>
 
   <main class="page">
@@ -755,7 +719,7 @@ html[lang="he"] .card-title { letter-spacing: 0; }
   }
 
   /* ---------- Language (remembered across pages) ---------- */
-  let lang = store.get('lang') === 'he' ? 'he' : 'en';
+  let lang = 'en'; // Hebrew toggle removed for now; data-he texts stay in place
 
   function applyLang() {
     root.lang = lang;
