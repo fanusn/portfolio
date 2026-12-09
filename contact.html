@@ -601,11 +601,8 @@ html[lang="he"] .card-title { letter-spacing: 0; }
 .contact-list a:hover { color: var(--red); }
 .contact-list svg { width: 22px; height: 22px; flex: none; }
 .contact-list .value { font-size: 19px; font-weight: 300; overflow-wrap: anywhere; }
-.contact-photo { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--sunk); }
-.contact-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 @media (max-width: 700px) {
   .contact-list .value { font-size: 17px; }
-  .contact-photo { max-width: 260px; }
 }
 </style>
   <script>
@@ -620,20 +617,13 @@ html[lang="he"] .card-title { letter-spacing: 0; }
   <header class="topbar" id="topbar">
     <nav class="topbar-nav" aria-label="Main">
       <a class="nav-link" href="index.html">Fanus Michels</a>
-      <a class="nav-link" href="index.html#about">About Me</a>
       <a class="nav-link" href="index.html#work-section">Projects</a>
       <a class="nav-link" href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main class="page">
-    <a class="back-link" href="index.html#work-section">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-      <span>All projects</span>
-    </a>
-
+  <main class="page" style="padding-top: 4rem;">
     <header class="project-header">
-      <p class="project-type">Digital experience designer</p>
       <h1 class="project-title">Contact</h1>
     </header>
 
@@ -646,9 +636,6 @@ html[lang="he"] .card-title { letter-spacing: 0; }
           <li><a href="https://www.linkedin.com/in/fanus-michels-6a833a259" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="value">Fanus Michels</span></a></li>
         </ul>
       </section>
-      <aside class="project-aside">
-        <div class="contact-photo"><img src="fanus-photo.jpeg" alt="Fanus Michels" /></div>
-      </aside>
     </div>
   </main>
 
