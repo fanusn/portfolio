@@ -56,19 +56,23 @@
 }
 
     /* Hero */
-    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2.25rem; text-align: left; padding: 11vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
+    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2.25rem; text-align: left; padding: 17vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
     .hero-text { min-width: 0; }
     .hero-name { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif; font-weight: 600; font-size: clamp(46px, 8.75vw, 116px); color: #000; line-height: 1; white-space: nowrap; min-height: 1em; }
     .caret { display: inline-block; width: 3px; height: 0.8em; margin-left: 0; background: #000; vertical-align: -0.02em; visibility: hidden; }
     .caret.on { visibility: visible; }
-    .hero-photo { width: clamp(150px, 14vw, 210px); aspect-ratio: 400 / 440; border-radius: 16px; overflow: hidden; }
+    .hero-photo { width: clamp(120px, 10.5vw, 160px); aspect-ratio: 400 / 440; border-radius: 16px; overflow: hidden; }
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .js .hero-photo { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
     .hero-photo.visible { opacity: 1 !important; transform: none !important; }
+    .hero-tags { margin-top: 1rem; font-size: 17px; font-weight: 500; letter-spacing: 0.01em; color: #9E0E17; }
+    .js .hero-tags { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
+    .hero-tags span { white-space: nowrap; }
+    .hero-tags.visible { opacity: 1 !important; transform: none !important; }
     .hero-bio .line { display: block; }
     .hero-bio { margin-top: 0.9rem; max-width: none; font-size: 16px; font-weight: 300; line-height: 1.8; color: #000; }
     .js .hero-bio { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
-    .js .hero-bio, .js .hero-photo { transition-delay: 0.25s; }
+    .js .hero-bio, .js .hero-photo { transition-delay: 0s; }
     .hero-bio.visible { opacity: 1 !important; transform: none !important; }
 
     /* Projects */
@@ -104,17 +108,18 @@
       .hero-bio { font-size: 15px; }
     }
     @media (max-width: 560px) {
-      .hero { gap: 1.75rem; padding: 8vh 1.25rem 0 8vw; }
+      .hero { gap: 1.75rem; padding: 13vh 1.25rem 0 8vw; }
       .contact-list .value { font-size: 17px; }
-      .hero-photo { width: min(140px, 38vw); }
+      .hero-photo { width: min(110px, 30vw); }
       .hero-bio { font-size: 15px; }
       .hero-bio .line { display: inline; }
+      .hero-tags { font-size: 14px; line-height: 1.6; }
       .section { padding: 2rem 1.25rem 3rem; }
       .grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js .hero-bio, .js .hero-photo { opacity: 1; transform: none; transition: none; }
+      .js .hero-bio, .js .hero-photo, .js .hero-tags { opacity: 1; transform: none; transition: none; }
     }
   </style>
   <script>
@@ -140,6 +145,7 @@
       <div class="hero-photo" id="heroPhoto"><img src="fanus-photo.jpeg" alt="Fanus Michels" /></div>
       <div class="hero-text">
         <h1 class="hero-name" aria-label="Fanus Michels"><span id="heroName" aria-hidden="true">Fanus Michels</span><span class="caret" id="caret" aria-hidden="true"></span></h1>
+        <p class="hero-tags" id="heroTags"><span>Instructional Design |</span> <span>Learning &amp; Development |</span> <span>Digital Content</span></p>
         <p class="hero-bio" id="heroBio"><span class="line">A digital experience designer with a passion for content, communication, and people.</span> <span class="line">I enjoy creating meaningful experiences, exploring new ideas and technologies, and</span> <span class="line">collaborating with others to turn ideas into engaging, thoughtful, and user-centered solutions.</span></p>
       </div>
     </section>
@@ -239,6 +245,7 @@
     var text = 'Fanus Michels';
     var el = document.getElementById('heroName');
     var reveal = function () {
+      document.getElementById('heroTags').classList.add('visible');
       document.getElementById('heroBio').classList.add('visible');
       document.getElementById('heroPhoto').classList.add('visible');
     };
@@ -282,7 +289,9 @@
       var steps = 0;
       var blink = setInterval(function () {
         caret.classList.toggle('on');
-        if (++steps >= 6) { clearInterval(blink); caret.classList.remove('on'); }
+        ++steps;
+        if (steps === 3) reveal(); // the 2nd blink has just ended: photo + texts come in
+        if (steps >= 6) { clearInterval(blink); caret.classList.remove('on'); }
       }, 450);
     }
     setTimeout(function typeChar() {
@@ -293,7 +302,6 @@
       } else {
         finishCaret();
         if (heardSound) { try { sessionStorage.setItem('typingSoundPlayed', '1'); } catch (e) {} }
-        setTimeout(reveal, 200);
       }
     }, 600);
   })();
