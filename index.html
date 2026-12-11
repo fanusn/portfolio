@@ -56,8 +56,8 @@
 }
 
     /* Hero */
-    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2.25rem; text-align: left; padding: 17vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
-    .hero-text { min-width: 0; }
+    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1.25rem; text-align: left; padding: 23vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
+    .hero-text { min-width: 0; align-self: stretch; }
     .hero-name { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif; font-weight: 600; font-size: clamp(46px, 8.75vw, 116px); color: #000; line-height: 1; white-space: nowrap; min-height: 1em; }
     .caret { display: inline-block; width: 3px; height: 0.8em; margin-left: 0; background: #000; vertical-align: -0.02em; visibility: hidden; }
     .caret.on { visibility: visible; }
@@ -65,12 +65,11 @@
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .js .hero-photo { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
     .hero-photo.visible { opacity: 1 !important; transform: none !important; }
-    .hero-tags { margin-top: 1rem; font-size: 17px; font-weight: 500; letter-spacing: 0.01em; color: #9E0E17; }
+    .hero-tags { margin-top: 0.6rem; font-size: 17px; font-weight: 500; letter-spacing: 0.01em; color: #9E0E17; }
     .js .hero-tags { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
     .hero-tags span { white-space: nowrap; }
     .hero-tags.visible { opacity: 1 !important; transform: none !important; }
-    .hero-bio .line { display: block; }
-    .hero-bio { margin-top: 0.9rem; max-width: none; font-size: 16px; font-weight: 300; line-height: 1.8; color: #000; }
+    .hero-bio { margin-top: 0.45rem; max-width: none; font-size: 16px; font-weight: 300; line-height: 1.8; color: #000; }
     .js .hero-bio { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
     .js .hero-bio, .js .hero-photo { transition-delay: 0s; }
     .hero-bio.visible { opacity: 1 !important; transform: none !important; }
@@ -108,11 +107,10 @@
       .hero-bio { font-size: 15px; }
     }
     @media (max-width: 560px) {
-      .hero { gap: 1.75rem; padding: 13vh 1.25rem 0 8vw; }
+      .hero { gap: 1rem; padding: 18vh 1.25rem 0 8vw; }
       .contact-list .value { font-size: 17px; }
       .hero-photo { width: min(110px, 30vw); }
       .hero-bio { font-size: 15px; }
-      .hero-bio .line { display: inline; }
       .hero-tags { font-size: 14px; line-height: 1.6; }
       .section { padding: 2rem 1.25rem 3rem; }
       .grid { grid-template-columns: 1fr; }
@@ -146,7 +144,7 @@
       <div class="hero-text">
         <h1 class="hero-name" aria-label="Fanus Michels"><span id="heroName" aria-hidden="true">Fanus Michels</span><span class="caret" id="caret" aria-hidden="true"></span></h1>
         <p class="hero-tags" id="heroTags"><span>Instructional Design |</span> <span>Learning &amp; Development |</span> <span>Digital Content</span></p>
-        <p class="hero-bio" id="heroBio"><span class="line">A digital experience designer with a passion for content, communication, and people.</span> <span class="line">I enjoy creating meaningful experiences, exploring new ideas and technologies, and</span> <span class="line">collaborating with others to turn ideas into engaging, thoughtful, and user-centered solutions.</span></p>
+        <p class="hero-bio" id="heroBio">A digital experience designer with a passion for content, communication, and people. I enjoy creating meaningful experiences, exploring new ideas and technologies, and collaborating with others to turn ideas into engaging, thoughtful, and user-centered solutions.</p>
       </div>
     </section>
 
