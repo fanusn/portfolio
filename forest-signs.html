@@ -508,6 +508,10 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   margin-bottom: 4rem;
 }
 .project-desc { font-size: 18px; line-height: 1.85; color: var(--text); max-width: 36em; }
+/* Case study blocks */
+.case-block + .case-block { margin-top: 2.25rem; }
+.case-block .block-label { margin-bottom: 0.5rem; }
+
 .project-aside { display: flex; flex-direction: column; gap: 2.25rem; }
 
 /* Videos (TikTak) */
@@ -638,11 +642,23 @@ html[lang="he"] .card-title { letter-spacing: 0; }
     </section>
 
     <div class="project-body">
-      <section>
-        <h2 class="block-label" data-en="About the project" data-he="על הפרויקט">About the project</h2>
-        <p class="project-desc"
-           data-he="יחידה דיגיטלית להקניית המילים מותר ואסור ושימושן במשפט. התלמידים מלווים משפחה המטיילת ביער הכרמל, קוראים שלטים ולומדים אילו פעולות מותר ואסור לעשות ביער. בסיום הילדים נעזרים בטבלת הסיכום על מנת להרכיב משפטים עצמאיים."
-           data-en="A digital unit for teaching the words &#x27;permitted&#x27; and &#x27;forbidden&#x27; and using them in sentences. Students follow a family hiking in the Carmel forest, read signs and learn which actions are allowed or forbidden in the forest. At the end, students use a summary table to construct their own independent sentences.">A digital unit for teaching the words &#x27;permitted&#x27; and &#x27;forbidden&#x27; and using them in sentences. Students follow a family hiking in the Carmel forest, read signs and learn which actions are allowed or forbidden in the forest. At the end, students use a summary table to construct their own independent sentences.</p>
+      <section class="case-study">
+        <div class="case-block">
+          <h2 class="block-label" data-en="The challenge" data-he="האתגר">The challenge</h2>
+          <p class="project-desc" data-en="Knowing a word is not the same as being able to use it. Students learning Hebrew needed a way to move from recognizing the words &#x27;permitted&#x27; and &#x27;forbidden&#x27; to using them in sentences of their own." data-he="היכרות עם מילה אינה זהה ליכולת להשתמש בה. התלמידים הלומדים עברית היו צריכים דרך לעבור מהיכרות עם המילים מותר ואסור לשימוש בהן במשפטים משלהם.">Knowing a word is not the same as being able to use it. Students learning Hebrew needed a way to move from recognizing the words &#x27;permitted&#x27; and &#x27;forbidden&#x27; to using them in sentences of their own.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="My role" data-he="התפקיד שלי">My role</h2>
+          <p class="project-desc" data-en="Learning developer at CET (the Center for Educational Technology). I developed the unit on my own." data-he="מפתחת למידה במט״ח. את הפיתוח ביצעתי לבד.">Learning developer at CET (the Center for Educational Technology). I developed the unit on my own.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="What I did" data-he="מה עשיתי">What I did</h2>
+          <p class="project-desc" data-en="I designed and built a digital unit in which students follow a family hiking in the Carmel forest, read the signs along the way and learn which actions are permitted or forbidden there. At the end, students use a summary table to build their own sentences." data-he="עיצבתי ופיתחתי יחידה דיגיטלית שבה התלמידים מלווים משפחה המטיילת ביער הכרמל, קוראים את השלטים לאורך הדרך ולומדים אילו פעולות מותר ואסור לעשות ביער. בסיום התלמידים נעזרים בטבלת סיכום כדי להרכיב משפטים עצמאיים.">I designed and built a digital unit in which students follow a family hiking in the Carmel forest, read the signs along the way and learn which actions are permitted or forbidden there. At the end, students use a summary table to build their own sentences.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="The outcome" data-he="התוצאה">The outcome</h2>
+          <p class="project-desc" data-en="The pedagogical content team was very pleased with the unit, and teachers now use it as part of their curriculum." data-he="צוות התוכן הפדגוגי אהב מאוד את הפיתוח, והיחידה משמשת מורים כחלק מתוכן הלימוד.">The pedagogical content team was very pleased with the unit, and teachers now use it as part of their curriculum.</p>
+        </div>
       </section>
       <aside class="project-aside">
         <div>

@@ -508,6 +508,10 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   margin-bottom: 4rem;
 }
 .project-desc { font-size: 18px; line-height: 1.85; color: var(--text); max-width: 36em; }
+/* Case study blocks */
+.case-block + .case-block { margin-top: 2.25rem; }
+.case-block .block-label { margin-bottom: 0.5rem; }
+
 .project-aside { display: flex; flex-direction: column; gap: 2.25rem; }
 
 /* Videos (TikTak) */
@@ -638,11 +642,23 @@ html[lang="he"] .card-title { letter-spacing: 0; }
     </section>
 
     <div class="project-body">
-      <section>
-        <h2 class="block-label" data-en="About the project" data-he="על הפרויקט">About the project</h2>
-        <p class="project-desc"
-           data-he="המחשה אינטראקטיבית של זמן עבר בבניין פעל, גזרת ע״ו — יחידה דיגיטלית לילדים הלומדים עברית כשפה שנייה בתפוצות. היחידה מאפשרת לתלמידים לתרגל צורות פועל בצורה חווייתית ומעורבת."
-           data-en="An interactive visualization of past tense in Pa&#x27;al verb conjugation — a digital unit for children learning Hebrew as a second language in the diaspora. The unit allows students to practice verb forms in an engaging and experiential way.">An interactive visualization of past tense in Pa&#x27;al verb conjugation — a digital unit for children learning Hebrew as a second language in the diaspora. The unit allows students to practice verb forms in an engaging and experiential way.</p>
+      <section class="case-study">
+        <div class="case-block">
+          <h2 class="block-label" data-en="The challenge" data-he="האתגר">The challenge</h2>
+          <p class="project-desc" data-en="Hebrew verbs change with gender, number and tense, so a single verb can take many different forms. Children learning Hebrew as a second language find these conjugations hard to grasp. The goal was one activity that shows all of them in one place." data-he="בעברית יש הטיות רבות שתלויות בכמה גורמים יחד: זכר ונקבה, יחיד ורבים, וזמן. לילדים הלומדים עברית כשפה שנייה קשה להבין את ההטיות, והמטרה הייתה ליצור פעילות אחת שממחישה את כולן במקום אחד.">Hebrew verbs change with gender, number and tense, so a single verb can take many different forms. Children learning Hebrew as a second language find these conjugations hard to grasp. The goal was one activity that shows all of them in one place.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="My role" data-he="התפקיד שלי">My role</h2>
+          <p class="project-desc" data-en="Learning developer at CET (the Center for Educational Technology). I developed the unit on my own." data-he="מפתחת למידה במט״ח. את הפיתוח ביצעתי לבד.">Learning developer at CET (the Center for Educational Technology). I developed the unit on my own.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="What I did" data-he="מה עשיתי">What I did</h2>
+          <p class="project-desc" data-en="I showed the pedagogical team that children are likely to forget the many forms, and that they need one place that brings them all together. I then designed and built an interactive visualization of the past tense of Pa&#x27;al verbs (the ע״ו group), a digital unit for children learning Hebrew as a second language in the diaspora, where students practice the verb forms in an engaging, hands-on way." data-he="הסברתי לצוות הפדגוגי שילדים עלולים לשכוח את כל ההטיות, ושיש צורך במקום אחד שמרכז את כולן. לאחר מכן עיצבתי ופיתחתי המחשה אינטראקטיבית של זמן עבר בבניין פעל, גזרת ע״ו: יחידה דיגיטלית לילדים הלומדים עברית כשפה שנייה בתפוצות, שבה התלמידים מתרגלים את צורות הפועל בצורה חווייתית.">I showed the pedagogical team that children are likely to forget the many forms, and that they need one place that brings them all together. I then designed and built an interactive visualization of the past tense of Pa&#x27;al verbs (the ע״ו group), a digital unit for children learning Hebrew as a second language in the diaspora, where students practice the verb forms in an engaging, hands-on way.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="The outcome" data-he="התוצאה">The outcome</h2>
+          <p class="project-desc" data-en="The pedagogical content team was very pleased with the unit, and teachers now use it as part of their curriculum." data-he="צוות התוכן הפדגוגי אהב מאוד את הפיתוח, והיחידה משמשת מורים כחלק מתוכן הלימוד.">The pedagogical content team was very pleased with the unit, and teachers now use it as part of their curriculum.</p>
+        </div>
       </section>
       <aside class="project-aside">
         <div>

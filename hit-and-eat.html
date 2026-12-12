@@ -508,6 +508,10 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   margin-bottom: 4rem;
 }
 .project-desc { font-size: 18px; line-height: 1.85; color: var(--text); max-width: 36em; }
+/* Case study blocks */
+.case-block + .case-block { margin-top: 2.25rem; }
+.case-block .block-label { margin-bottom: 0.5rem; }
+
 .project-aside { display: flex; flex-direction: column; gap: 2.25rem; }
 
 /* Videos (TikTak) */
@@ -623,11 +627,23 @@ html[lang="he"] .card-title { letter-spacing: 0; }
     </div>
 
     <div class="project-body">
-      <section>
-        <h2 class="block-label" data-en="About the project" data-he="על הפרויקט">About the project</h2>
-        <p class="project-desc"
-           data-he="אפליקציה לסטודנטים לגילוי ומציאת אוכל בקמפוס — כוללת את כל הקפיטריות, תפריטים מפורטים עם מחירים ורכיבים, מיקומים ושעות פתיחה. בנוסף, פיצ&#x27;ר חכם שעוזר לך להחליט מה כדאי לאכול."
-           data-en="A campus food discovery app for students — includes all cafeterias, detailed menus with prices and ingredients, locations and opening hours. Also features a smart assistant that helps you decide what to eat.">A campus food discovery app for students — includes all cafeterias, detailed menus with prices and ingredients, locations and opening hours. Also features a smart assistant that helps you decide what to eat.</p>
+      <section class="case-study">
+        <div class="case-block">
+          <h2 class="block-label" data-en="The challenge" data-he="האתגר">The challenge</h2>
+          <p class="project-desc" data-en="Students spend long days on campus and often need to buy food there. Finding something to eat meant walking between cafeterias just to learn what each one offered, whether it was open and what it cost. I experienced this frustration firsthand as a student, and it became the starting point for the app." data-he="סטודנטים מבלים ימים ארוכים בקמפוס ולעיתים קרובות צריכים לקנות שם אוכל. כדי למצוא מה לאכול צריך לעבור בין הקפיטריות רק כדי לגלות מה יש בכל אחת, אם היא פתוחה וכמה זה עולה. חוויתי את התסכול הזה בעצמי כסטודנטית, והוא היה נקודת המוצא לאפליקציה.">Students spend long days on campus and often need to buy food there. Finding something to eat meant walking between cafeterias just to learn what each one offered, whether it was open and what it cost. I experienced this frustration firsthand as a student, and it became the starting point for the app.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="My role" data-he="התפקיד שלי">My role</h2>
+          <p class="project-desc" data-en="Team member in a student design project." data-he="חברת צוות בפרויקט עיצוב במסגרת הלימודים.">Team member in a student design project.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="What I did" data-he="מה עשיתי">What I did</h2>
+          <p class="project-desc" data-en="Our team ran user research to learn what students want to know about food on campus. Based on the findings, we designed an app that includes every cafeteria, detailed menus with prices and ingredients, locations and opening hours, plus a smart assistant that helps you decide what to eat." data-he="בצוות ערכנו מחקר משתמשים כדי להבין מה סטודנטים היו רוצים לדעת על האוכל במכללה. על בסיס הממצאים עיצבנו אפליקציה שכוללת את כל הקפיטריות, תפריטים מפורטים עם מחירים ורכיבים, מיקומים ושעות פתיחה, ועוזר חכם שעוזר להחליט מה לאכול.">Our team ran user research to learn what students want to know about food on campus. Based on the findings, we designed an app that includes every cafeteria, detailed menus with prices and ingredients, locations and opening hours, plus a smart assistant that helps you decide what to eat.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="The outcome" data-he="התוצאה">The outcome</h2>
+          <p class="project-desc" data-en="A clickable prototype in Adobe XD, which you can try with the View project button." data-he="אב טיפוס לחיץ ב-Adobe XD, שאפשר לנסות דרך הכפתור View project.">A clickable prototype in Adobe XD, which you can try with the View project button.</p>
+        </div>
       </section>
       <aside class="project-aside">
         <div>

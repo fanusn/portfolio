@@ -508,6 +508,10 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   margin-bottom: 4rem;
 }
 .project-desc { font-size: 18px; line-height: 1.85; color: var(--text); max-width: 36em; }
+/* Case study blocks */
+.case-block + .case-block { margin-top: 2.25rem; }
+.case-block .block-label { margin-bottom: 0.5rem; }
+
 .project-aside { display: flex; flex-direction: column; gap: 2.25rem; }
 
 /* Videos (TikTak) */
@@ -641,11 +645,23 @@ html[lang="he"] .card-title { letter-spacing: 0; }
     </section>
 
     <div class="project-body">
-      <section>
-        <h2 class="block-label" data-en="About the project" data-he="על הפרויקט">About the project</h2>
-        <p class="project-desc"
-           data-he="הרצאה שיזמתי ועיצבתי במסגרת העבודה על חג הסיגד — חג יהודי אתיופי המציין את קבלת התורה ואת הכמיהה לציון. כחלק מהפרויקט עיצבתי מצגת מקיפה על מקורות החג ומנהגיו, והכנתי מיתוג לשולחן הכיבוד שהוגש בסיום האירוע."
-           data-en="A lecture I initiated and designed at work about Sigd — an Ethiopian Jewish holiday marking the acceptance of the Torah and the longing for Zion. As part of the project I designed a comprehensive presentation about the holiday&#x27;s origins and traditions, and created branding for the refreshments table served at the end of the event.">A lecture I initiated and designed at work about Sigd — an Ethiopian Jewish holiday marking the acceptance of the Torah and the longing for Zion. As part of the project I designed a comprehensive presentation about the holiday&#x27;s origins and traditions, and created branding for the refreshments table served at the end of the event.</p>
+      <section class="case-study">
+        <div class="case-block">
+          <h2 class="block-label" data-en="The challenge" data-he="האתגר">The challenge</h2>
+          <p class="project-desc" data-en="I kept meeting people who knew little about the Ethiopian Jewish community, and nothing about Sigd, a holiday marking the acceptance of the Torah and the longing for Zion. I saw an opportunity to teach them about it." data-he="נתקלתי באנשים שלא מכירים את העדה האתיופית בכלל ואת חג הסיגד בפרט, חג המציין את קבלת התורה ואת הכמיהה לציון. ראיתי בזה הזדמנות ללמד אנשים עליו.">I kept meeting people who knew little about the Ethiopian Jewish community, and nothing about Sigd, a holiday marking the acceptance of the Torah and the longing for Zion. I saw an opportunity to teach them about it.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="My role" data-he="התפקיד שלי">My role</h2>
+          <p class="project-desc" data-en="Initiator, researcher, designer and speaker. I led the project from idea to event." data-he="יוזמת, חוקרת, מעצבת ומרצה. הובלתי את הפרויקט מהרעיון ועד האירוע.">Initiator, researcher, designer and speaker. I led the project from idea to event.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="What I did" data-he="מה עשיתי">What I did</h2>
+          <p class="project-desc" data-en="I gathered material and images and designed a comprehensive presentation on the holiday&#x27;s origins and traditions. I organized traditional Ethiopian food for the event, designed branding for the refreshments table, and gave the lecture to my team at work." data-he="אספתי חומרים ותמונות ועיצבתי מצגת מקיפה על מקורות החג ומנהגיו. ארגנתי אוכל אתיופי מסורתי לאירוע, עיצבתי מיתוג לשולחן הכיבוד, והעברתי את ההרצאה לחברי הצוות שלי במקום העבודה.">I gathered material and images and designed a comprehensive presentation on the holiday&#x27;s origins and traditions. I organized traditional Ethiopian food for the event, designed branding for the refreshments table, and gave the lecture to my team at work.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="The outcome" data-he="התוצאה">The outcome</h2>
+          <p class="project-desc" data-en="The lecture and traditional meal brought together 15 colleagues, most of whom discovered something new about the holiday and its meaning. The team manager praised it as an enriching initiative that broke the routine. For me, it was a meaningful opportunity to share my own culture." data-he="ההרצאה והארוחה המסורתית כינסו 15 עמיתים, ורובם גילו דברים חדשים על החג ומשמעותו. מנהלת הצוות שיבחה את היוזמה כמעשירה ושוברת שגרה. עבורי, זו הייתה הזדמנות משמעותית לשתף את התרבות שלי.">The lecture and traditional meal brought together 15 colleagues, most of whom discovered something new about the holiday and its meaning. The team manager praised it as an enriching initiative that broke the routine. For me, it was a meaningful opportunity to share my own culture.</p>
+        </div>
       </section>
       <aside class="project-aside">
         <div>

@@ -508,6 +508,10 @@ html[dir="rtl"] .back-link:hover svg { transform: scaleX(-1) translateX(-3px); }
   margin-bottom: 4rem;
 }
 .project-desc { font-size: 18px; line-height: 1.85; color: var(--text); max-width: 36em; }
+/* Case study blocks */
+.case-block + .case-block { margin-top: 2.25rem; }
+.case-block .block-label { margin-bottom: 0.5rem; }
+
 .project-aside { display: flex; flex-direction: column; gap: 2.25rem; }
 
 /* Videos (TikTak) */
@@ -637,11 +641,23 @@ html[lang="he"] .card-title { letter-spacing: 0; }
     </section>
 
     <div class="project-body">
-      <section>
-        <h2 class="block-label" data-en="About the project" data-he="על הפרויקט">About the project</h2>
-        <p class="project-desc"
-           data-he="קורס מיני אונליין (MOOC) לקידום עסקים באפליקציית טיקטוק. הקורס מלמד כיצד ליצור תוכן ממוקד, לבנות נוכחות דיגיטלית ולהגיע לקהל יעד רחב יותר."
-           data-en="A mini online course (MOOC) for businesses looking to promote themselves on TikTok. The course teaches how to create targeted content, build a digital presence, and reach a wider audience.">A mini online course (MOOC) for businesses looking to promote themselves on TikTok. The course teaches how to create targeted content, build a digital presence, and reach a wider audience.</p>
+      <section class="case-study">
+        <div class="case-block">
+          <h2 class="block-label" data-en="The challenge" data-he="האתגר">The challenge</h2>
+          <p class="project-desc" data-en="Small business owners who want to grow their business on their own often don&#x27;t know how to use TikTok to promote it." data-he="בעלי עסקים קטנים שרוצים לקדם את העסק בעצמם לא תמיד יודעים איך להשתמש בטיקטוק לשם כך.">Small business owners who want to grow their business on their own often don&#x27;t know how to use TikTok to promote it.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="My role" data-he="התפקיד שלי">My role</h2>
+          <p class="project-desc" data-en="Course developer, platform designer and on-camera presenter, in a course project during my studies." data-he="שותפה לבניית הקורס, עיצוב הפלטפורמה והופעה בסרטונים, במסגרת פרויקט בלימודים.">Course developer, platform designer and on-camera presenter, in a course project during my studies.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="What I did" data-he="מה עשיתי">What I did</h2>
+          <p class="project-desc" data-en="I designed the course platform in Genially and presented the course videos on camera. I also took part in building the course structure and content for a short online course (MOOC) that teaches how to create targeted content, build a digital presence and reach a wider audience." data-he="עיצבתי את פלטפורמת הקורס ב-Genially והופעתי בסרטוני הקורס. בנוסף, השתתפתי בבניית מבנה הקורס ותוכנו: קורס מקוון קצר (MOOC) שמלמד כיצד ליצור תוכן ממוקד, לבנות נוכחות דיגיטלית ולהגיע לקהל רחב יותר.">I designed the course platform in Genially and presented the course videos on camera. I also took part in building the course structure and content for a short online course (MOOC) that teaches how to create targeted content, build a digital presence and reach a wider audience.</p>
+        </div>
+        <div class="case-block">
+          <h2 class="block-label" data-en="The outcome" data-he="התוצאה">The outcome</h2>
+          <p class="project-desc" data-en="The course received very positive feedback from the lecturer. It was chosen as a model project for students in the following years and is showcased on the college&#x27;s student projects portal." data-he="הקורס זכה לפידבק חיובי מאוד מהמרצה, נבחר כעבודה לדוגמה עבור סטודנטים בשנים הבאות, ומוצג בפורטל התוצרים של המכללה.">The course received very positive feedback from the lecturer. It was chosen as a model project for students in the following years and is showcased on the college&#x27;s student projects portal.</p>
+        </div>
       </section>
       <aside class="project-aside">
         <div>
