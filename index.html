@@ -98,15 +98,17 @@
     .contact-list svg { width: 22px; height: 22px; flex: none; }
     .contact-list .value { font-size: 19px; font-weight: 300; overflow-wrap: anywhere; }
     .section-label { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif; font-size: 40px; font-weight: 600; color: #000; max-width: 860px; margin: 0 auto 1.5rem; }
-    .grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .card { display: block; background: #fff; border: 1px solid rgba(0,0,0,0.12); border-radius: 14px; overflow: hidden; text-decoration: none; transition: box-shadow 0.2s, transform 0.2s; }
-    .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.10); transform: translateY(-3px); }
-    .card-img { width: 100%; height: 200px; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-info { padding: 1rem 1.1rem 1.2rem; }
-    .card-title { font-size: 15px; font-weight: 700; color: #000; transition: color 0.2s; }
+    /* Projects as app-style tiles, 2 per row: rounded square image, small caption, soft card on hover */
+    .grid { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; }
+    .card { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding: 1.5rem 1rem 1.6rem; border-radius: 32px; text-decoration: none; color: #000; background: transparent; transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+    .card:hover, .card:focus-visible { background: rgba(0, 0, 0, 0.06); box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.35); transform: translateY(-2px); outline: none; }
+    .card-img { width: min(100%, 220px); aspect-ratio: 1 / 1; border-radius: 26%; overflow: hidden; background: #F2F2F2; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .card:hover .card-img img { transform: scale(1.04); }
+    .card-title { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.5; text-align: center; max-width: 18em; transition: color 0.2s ease; }
     .card:hover .card-title { color: #9E0E17; }
-    .card-tool { font-size: 11px; color: #000; margin-top: 3px; }
+    /* an odd last project sits centred under the pair above it */
+    .grid > .card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 1rem); }
 
 .site-footer { position: relative; z-index: 1; background: #FFFFFF; border-top: 1px solid rgba(0, 0, 0, 0.12); }
 .footer-inner { max-width: 1040px; margin: 0 auto; padding: 1.75rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 13px; color: #000; }
@@ -127,7 +129,10 @@
       .hero-bio { font-size: 15px; }
       .hero-tags { font-size: 14px; line-height: 1.6; }
       .section { padding: 2rem 1.25rem 3rem; }
-      .grid { grid-template-columns: 1fr; }
+      .grid { gap: 1.5rem 0.75rem; }
+      .card { padding: 1rem 0.5rem 1.1rem; border-radius: 24px; gap: 0.9rem; }
+      .card-title { font-size: 11px; }
+      .grid > .card:last-child:nth-child(odd) { width: calc(50% - 0.375rem); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -169,38 +174,23 @@
       <div class="grid">
       <a class="card" href="interactive-conjugation.html">
         <div class="card-img"><img src="conjugation-1.jpeg" alt="Present vs Past" /></div>
-        <div class="card-info">
-          <div class="card-title">Present vs Past</div>
-          <div class="card-tool">Storyline 360</div>
-        </div>
+        <div class="card-title">Present vs Past</div>
       </a>
       <a class="card" href="sigd.html">
         <div class="card-img"><img src="sigd-1.png" alt="Sigd" /></div>
-        <div class="card-info">
-          <div class="card-title">Sigd</div>
-          <div class="card-tool">Canva</div>
-        </div>
+        <div class="card-title">Sigd</div>
       </a>
       <a class="card" href="forest-signs.html">
         <div class="card-img"><img src="forest-1.jpeg" alt="Signs in the Forest" /></div>
-        <div class="card-info">
-          <div class="card-title">Signs in the Forest</div>
-          <div class="card-tool">Storyline 360</div>
-        </div>
+        <div class="card-title">Signs in the Forest</div>
       </a>
       <a class="card" href="tiktok.html">
         <div class="card-img"><img src="tiktok-cover.png" alt="Promote On TikTak" /></div>
-        <div class="card-info">
-          <div class="card-title">Promote On TikTak</div>
-          <div class="card-tool">Genially</div>
-        </div>
+        <div class="card-title">Promote On TikTak</div>
       </a>
       <a class="card" href="hit-and-eat.html">
-        <div class="card-img"><img src="hit-eat.png" alt="HIT&amp;EAT" /></div>
-        <div class="card-info">
-          <div class="card-title">HIT&amp;EAT</div>
-          <div class="card-tool">Adobe XD</div>
-        </div>
+        <div class="card-img" style="background:#00B7A8;"><img src="hit-eat.png" alt="HIT&amp;EAT" /></div>
+        <div class="card-title">HIT&amp;EAT</div>
       </a>
       </div>
     </section>
