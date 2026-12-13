@@ -56,7 +56,8 @@
 }
 
     /* Hero */
-    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1.25rem; text-align: left; padding: 23vh clamp(2rem, 8vw, 8rem) 0 clamp(2rem, 12vw, 11rem); }
+    .hero { position: sticky; top: 0; z-index: 0; width: 100%; height: 100vh; height: 100svh; background: #FFFFFF; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1.25rem; text-align: left; padding: 23vh clamp(2rem, 8vw, 8rem) calc(2.5rem + 52px) clamp(2rem, 12vw, 11rem); }
+    .hero > * { flex-shrink: 0; }
     .hero-text { min-width: 0; align-self: stretch; }
     .hero-name { font-family: 'Cormorant Garamond', 'Frank Ruhl Libre', serif; font-weight: 600; font-size: clamp(46px, 8.75vw, 116px); color: #000; line-height: 1; white-space: nowrap; min-height: 1em; }
     .caret { display: inline-block; width: 3px; height: 0.8em; margin-left: 0; background: #000; vertical-align: -0.02em; visibility: hidden; }
@@ -73,6 +74,17 @@
     .js .hero-bio { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
     .js .hero-bio, .js .hero-photo { transition-delay: 0s; }
     .hero-bio.visible { opacity: 1 !important; transform: none !important; }
+
+    /* Scroll hint: a thin red line that draws downward. It sits at the bottom of the
+       screen when there is room, otherwise just under the text — never hidden, never overlapping. */
+    .scroll-hint { margin-top: auto; padding-top: 2rem; align-self: stretch; margin-left: calc(-1 * clamp(2rem, 12vw, 11rem)); margin-right: calc(-1 * clamp(2rem, 8vw, 8rem)); display: flex; flex-direction: column; align-items: center; gap: 0.7rem; color: #9E0E17; text-decoration: none; font-size: 13px; font-weight: 400; letter-spacing: 0.14em; }
+    .scroll-hint .track { position: relative; width: 1.5px; height: 56px; background: rgba(158, 14, 23, 0.2); overflow: hidden; }
+    .scroll-hint .track::after { content: ""; position: absolute; inset: 0; background: #9E0E17; transform-origin: top; animation: scroll-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    @keyframes scroll-draw { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+    .scroll-hint:hover .track::after { animation-duration: 1.4s; }
+    @media (max-height: 800px) { .scroll-hint { gap: 0.5rem; padding-top: 1.5rem; } .scroll-hint .track { height: 36px; } }
+    .js .scroll-hint { opacity: 0; transition: opacity 1.2s ease 0.6s; }
+    .scroll-hint.visible { opacity: 1 !important; }
 
     /* Projects */
     .section { position: relative; z-index: 1; background: #FFFFFF; padding: 2.5rem 2rem 4rem; }
@@ -107,7 +119,9 @@
       .hero-bio { font-size: 15px; }
     }
     @media (max-width: 560px) {
-      .hero { gap: 1rem; padding: 18vh 1.25rem 0 8vw; }
+      .hero { gap: 1rem; padding: 18vh 1.25rem calc(1.75rem + 48px) 8vw; }
+      .scroll-hint { margin-left: -8vw; margin-right: -1.25rem; }
+      .scroll-hint .track { height: 44px; }
       .contact-list .value { font-size: 17px; }
       .hero-photo { width: min(110px, 30vw); }
       .hero-bio { font-size: 15px; }
@@ -117,7 +131,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js .hero-bio, .js .hero-photo, .js .hero-tags { opacity: 1; transform: none; transition: none; }
+      .js .hero-bio, .js .hero-photo, .js .hero-tags, .js .scroll-hint { opacity: 1; transform: none; transition: none; }
+      .scroll-hint .track::after { animation: none; transform: none; }
     }
   </style>
   <script>
@@ -146,6 +161,7 @@
         <p class="hero-tags" id="heroTags"><span>Instructional Design |</span> <span>Learning &amp; Development |</span> <span>Digital Content</span></p>
         <p class="hero-bio" id="heroBio">A digital experience designer with a passion for content, communication, and people. I enjoy creating meaningful experiences, exploring new ideas and technologies, and collaborating with others to turn ideas into engaging, thoughtful, and user-centered solutions.</p>
       </div>
+      <a class="scroll-hint" id="scrollHint" href="#work-section" aria-label="Scroll to projects"><span class="track" aria-hidden="true"></span></a>
     </section>
 
     <section class="section" id="work-section">
@@ -230,6 +246,23 @@
     });
   });
 
+  // Keep the whole opening (photo, title, texts and scroll hint) on the first screen.
+  // Where it fits, the group stays at its usual height; on short screens it moves up only as much as needed.
+  function fitHero() {
+    var hero = document.querySelector('.hero');
+    hero.style.paddingTop = '';
+    var cs = getComputedStyle(hero);
+    var contentBottom = document.getElementById('scrollHint').getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+    var over = contentBottom + parseFloat(cs.paddingBottom) - hero.clientHeight;
+    if (over > 0) {
+      var top = parseFloat(cs.paddingTop);
+      hero.style.paddingTop = Math.max(24, top - over) + 'px';
+    }
+  }
+  window.addEventListener('resize', fitHero);
+  fitHero();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
+
   // Hero fades out as the projects slide over it
   (function () {
     var hero = document.querySelector('.hero');
@@ -246,6 +279,7 @@
       document.getElementById('heroTags').classList.add('visible');
       document.getElementById('heroBio').classList.add('visible');
       document.getElementById('heroPhoto').classList.add('visible');
+      document.getElementById('scrollHint').classList.add('visible');
     };
     var caret = document.getElementById('caret');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reveal(); return; }
